@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ESTR — недвижимость Алании</title>
+<style>
+:root{
+  --bg:#ffffff;--side:#fafaf9;--text:#111111;--muted:#5f5e5b;--light:#8f8e8a;
+  --line:#e2e1de;--hover:#f2f2f0;--active:#ebebe8;--ink:#111111;--acc:#1f4d3a;--acc2:#2c6a50;--accbg:#e8f0ec;
+
+  --t-gray:#e3e2e0;--c-gray:#32302c;
+  --t-brown:#eee0da;--c-brown:#442a1e;
+  --t-orange:#fadec9;--c-orange:#49290e;
+  --t-yellow:#fdecc8;--c-yellow:#402c1b;
+  --t-green:#dbeddb;--c-green:#1c3829;
+  --t-blue:#d3e5ef;--c-blue:#183347;
+  --t-purple:#e8deee;--c-purple:#412454;
+  --t-pink:#f5e0e9;--c-pink:#4c2337;
+  --t-red:#ffe2dd;--c-red:#5d1715;
+  --r:5px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:240px;flex:none;background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:10px 8px}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);font-weight:600}
+.ws .logo{width:22px;height:22px;border-radius:4px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.ws small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.2}
+.nav{margin-top:10px;display:flex;flex-direction:column;gap:1px}
+.nav .sec{font-size:12px;color:var(--light);padding:12px 8px 4px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:var(--r);text-decoration:none;color:var(--muted);font-weight:500}
+.nav a:hover{background:var(--hover)}
+.nav a.on{background:var(--active);color:var(--text)}
+.nav a .ic{width:20px;text-align:center}
+.nav a .cnt{margin-left:auto;font-size:12px;color:var(--light)}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 16px;height:48px}
+.crumb{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--text);font-weight:500}
+.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:3px 8px;width:260px;color:var(--light)}
+.search input{border:0;outline:0;width:100%;background:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{padding:3px 8px;color:var(--muted);font-size:13px}
+.seg button.on{background:var(--ink);color:#fff}
+.icon-btn{width:30px;height:30px;border-radius:var(--r);display:grid;place-items:center;position:relative}
+.icon-btn:hover{background:var(--hover)}
+.dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#eb5757}
+.page{padding:32px 48px 96px;max-width:1240px;width:100%;margin:0 auto}
+.page.wide{max-width:none}
+h1{font-size:32px;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 20px}
+.emoji-h{font-size:40px;line-height:1;margin-bottom:8px}
+/* ui atoms */
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r);border:1px solid var(--line);background:#fff;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:#000}
+.btn.sm{padding:2px 8px;font-size:13px}
+.btn.ghost{border-color:transparent}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:4px;font-size:12.5px;line-height:20px;white-space:nowrap;background:var(--t-gray);color:var(--c-gray)}
+.tag.gray{background:var(--t-gray);color:var(--c-gray)}.tag.brown{background:var(--t-brown);color:var(--c-brown)}.tag.orange{background:var(--t-orange);color:var(--c-orange)}.tag.yellow{background:var(--t-yellow);color:var(--c-yellow)}.tag.green{background:var(--t-green);color:var(--c-green)}.tag.blue{background:var(--t-blue);color:var(--c-blue)}.tag.purple{background:var(--t-purple);color:var(--c-purple)}.tag.pink{background:var(--t-pink);color:var(--c-pink)}.tag.red{background:var(--t-red);color:var(--c-red)}
+.chip{padding:2px 9px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--muted);background:#fff}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:var(--muted)}.light{color:var(--light)}.small{font-size:12.5px}
+.row{display:flex;align-items:center;gap:8px}
+.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;background:#fff}
+.card.pad{padding:16px}
+.hr{height:1px;background:var(--line);margin:16px 0}
+.callout{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r);background:var(--side);border:1px solid var(--line)}
+.callout.yellow{background:#fbf3db;border-color:#f3e3b5}
+.callout.red{background:#fdebec;border-color:#f6c9c9}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.kpi .l{color:var(--muted);font-size:13px}
+.prop-tbl{width:100%;border-collapse:collapse}
+.prop-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.prop-tbl td:first-child{color:var(--muted);width:42%;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-weight:500;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fafaf9}
+.list-item{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:var(--r)}
+.list-item:hover{background:#fafaf9}
+.list-item .ic{width:22px;text-align:center;flex:none}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{padding:6px 10px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--text);border-color:var(--ink);font-weight:500}
+input.in,select.in,textarea.in{border:1px solid var(--line);border-radius:var(--r);padding:5px 8px;background:#fff;outline:0;width:100%}
+input.in:focus,select.in:focus,textarea.in:focus{border-color:#a8a8a5;box-shadow:0 0 0 3px rgba(35,131,226,.12)}
+label.fl{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
+/* catalog */
+.cat{display:grid;grid-template-columns:250px 1fr;gap:28px}
+.filters{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}
+.fgroup{margin-bottom:16px}
+.fgroup h4{margin:0 0 6px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pcard{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;position:relative;transition:box-shadow .15s}
+.pcard:hover{box-shadow:0 4px 14px rgba(15,15,15,.08)}
+.cover{height:130px;position:relative;display:flex;align-items:flex-end;padding:8px}
+.cover .em{position:absolute;right:10px;top:8px;font-size:30px;opacity:.9}
+.cover .tags{display:flex;gap:4px;flex-wrap:wrap}
+.pcard .body{padding:10px 12px 12px}
+.price{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.old{color:var(--light);text-decoration:line-through;font-size:12.5px;margin-left:6px;font-weight:400}
+.sel-box{position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:4px;background:#fff;border:1px solid #cfcfcc;display:grid;place-items:center;font-size:12px}
+.sel-box.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.src-dots{display:flex;gap:3px}
+.sd{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:700;display:grid;place-items:center}
+.bulk{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 8px 8px 14px;display:flex;gap:12px;align-items:center;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bulk .btn{background:#fff;color:var(--ink);border-color:#fff}
+/* modal / drawer */
+.ov{position:fixed;inset:0;background:rgba(15,15,15,.45);z-index:60;display:flex;justify-content:flex-end}
+.drawer{width:min(760px,100%);height:100%;background:#fff;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12);animation:sl .2s ease}
+.ov.center{justify-content:center;align-items:center;padding:16px}
+.dialog{width:min(860px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:10px;animation:fd .15s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:.6}}
+@keyframes fd{from{transform:scale(.98);opacity:.6}}
+.dhead{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dbody{padding:20px 28px 28px}
+.bigcover{height:220px;border-radius:8px;position:relative;display:flex;align-items:flex-end;padding:12px;margin-bottom:16px}
+.bigcover .em{position:absolute;right:20px;top:16px;font-size:64px}
+.thumbs{display:flex;gap:6px;margin:-8px 0 16px}
+.thumbs div{width:64px;height:44px;border-radius:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* kanban */
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:260px;gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:#fbfbfa;border-radius:8px;padding:8px}
+.col h4{margin:2px 4px 8px;font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:pointer;box-shadow:0 1px 2px rgba(15,15,15,.04)}
+.kcard:hover{background:#fafaf9}
+/* calendar */
+.week{display:grid;grid-template-columns:56px repeat(7,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.week .hd{padding:8px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);background:#fbfbfa}
+.week .hd.today{color:#eb5757;font-weight:600}
+.week .tm{font-size:11.5px;color:var(--light);padding:2px 6px;border-top:1px solid var(--line);height:52px}
+.week .cell{border-top:1px solid var(--line);border-left:1px solid var(--line);height:52px;position:relative}
+.ev{position:absolute;left:3px;right:3px;top:3px;border-radius:4px;padding:3px 6px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;z-index:1}
+/* chat */
+.chat{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.msg{padding:10px 14px;border-radius:10px;max-width:85%}
+.msg.me{align-self:flex-end;background:var(--side);border:1px solid var(--line)}
+.msg.ai{align-self:flex-start}
+.composer{position:sticky;bottom:12px;display:flex;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.composer input{border:0;outline:0;flex:1}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.pipe .st{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;position:relative}
+.pipe .st b{display:block;font-size:20px;letter-spacing:-.02em}
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:100;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:fd .15s}
+.pop{position:absolute;right:12px;top:44px;width:360px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(15,15,15,.14);z-index:50;padding:6px}
+/* bottom nav mobile */
+.tabbar{display:none}
+/* client page */
+.cl-wrap{min-height:100vh;background:var(--side);display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:28px 16px}
+.cl-note{max-width:260px;position:sticky;top:28px}
+.phone{width:390px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08);min-height:760px;display:flex;flex-direction:column}
+.cl-head{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.round{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.prog{display:flex;gap:3px;margin:10px 0 2px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+.stack{position:relative;height:500px;margin:14px 16px 0}
+.sw{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;touch-action:pan-y;user-select:none;box-shadow:0 6px 20px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.sw .cov{height:190px;position:relative;display:flex;align-items:flex-end;padding:10px;flex:none}
+.sw .cov .em{position:absolute;right:16px;top:12px;font-size:52px}
+.sw .stamp{position:absolute;top:18px;padding:4px 10px;border:2px solid;border-radius:6px;font-weight:700;letter-spacing:.06em;opacity:0;font-size:14px;background:#fff}
+.sw .stamp.like{left:16px;color:#2f8f4e;border-color:#2f8f4e;transform:rotate(-8deg)}
+.sw .stamp.nope{right:16px;color:#d44c47;border-color:#d44c47;transform:rotate(8deg)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.specs div{border:1px solid var(--line);border-radius:6px;padding:4px 6px;text-align:center;font-size:12px;color:var(--muted)}
+.specs b{display:block;color:var(--text);font-size:13.5px}
+.acts{display:flex;justify-content:center;gap:16px;padding:14px 0 6px}
+.acts button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.acts button.small{width:44px;height:44px;font-size:17px;align-self:center}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.days button{min-width:52px;border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:12px;color:var(--muted)}
+.days button b{display:block;font-size:17px;color:var(--text)}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.days button.on b{color:#fff}
+.sheet{position:fixed;inset:0;background:rgba(15,15,15,.4);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:420px;border-radius:16px 16px 0 0;padding:18px;animation:up .2s}
+@keyframes up{from{transform:translateY(40px)}}
+/* pdf */
+.pdf{background:#f1f1ef;padding:16px;border-radius:8px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.pg{background:#fff;width:100%;max-width:340px;aspect-ratio:1/1.414;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:18px;font-size:11px;display:flex;flex-direction:column}
+
+.i{flex:none;vertical-align:-3px}
+select.in{max-width:100%}
+.acts .i{width:22px;height:22px}
+.side{background:#fff}
+.nav a{color:#3d3c39}.nav a.on{background:var(--accbg);color:var(--acc);font-weight:600}
+.nav a .ic{display:grid;place-items:center}
+.ws .logo{background:var(--acc);font-weight:700;letter-spacing:.02em}
+.btn.dark{background:var(--acc);border-color:var(--acc)}.btn.dark:hover{background:#163a2b}
+.chip.on,.seg button.on,.days button.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+.sel-box.on{background:var(--acc);border-color:var(--acc)}
+.kpi{border-color:var(--line);background:#fff}.kpi .v{color:var(--ink)}
+h1{font-weight:700;color:var(--ink)}
+.card{border-color:var(--line)}
+.price{color:var(--ink)}
+.cover{height:170px}.cover .em,.bigcover .em,.sw .cov .em{display:none}
+.bigcover{height:320px}
+.thumbs div{width:88px;height:60px}
+.pcard{border-radius:6px}.pcard .cover{border-bottom:1px solid var(--line)}
+.tag{border-radius:3px;font-weight:500}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.list-item .ic{color:var(--muted);display:grid;place-items:center;height:21px}
+.bulk{background:var(--acc)}
+.prog i.on{background:var(--acc)}
+.acts button{color:var(--ink)}
+.icon-btn{color:#3d3c39}
+.top{height:52px}
+.sub{color:var(--muted)}
+.phone{border-color:#d7d6d2}
+/* selection v2 */
+.selhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-bottom:16px}
+.sitem{display:grid;grid-template-columns:160px minmax(0,1fr) 300px;gap:16px;padding:14px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-bottom:10px;align-items:center}
+.sitem .ph{height:110px;border-radius:4px;cursor:pointer}
+.calc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--side);border:1px solid var(--line);border-radius:5px;padding:10px}
+.calc .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.calc .big{font-size:18px;font-weight:700}
+.sumbox{position:sticky;top:68px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px}
+.step{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.step b{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:11px}
+@media (max-width:1100px){.sitem{grid-template-columns:120px minmax(0,1fr)}.sitem .calcwrap{grid-column:1/-1}}
+@media (max-width:900px){.sitem{grid-template-columns:96px minmax(0,1fr)}.sitem .ph{height:80px}}
+
+/* responsive */
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.pipe{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:900px){
+  .side{display:none}
+  .page{padding:20px 16px 110px}
+  .top{padding:8px 12px}
+  .search{display:none}
+  .top .hide-m{display:none}
+  .cat{grid-template-columns:1fr}
+  .filters{position:static;max-height:none;display:none;border:1px solid var(--line);border-radius:8px;padding:12px}
+  .filters.open{display:block}
+  .two{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .dbody{padding:16px}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;text-align:center;text-decoration:none;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+  .tabbar a .ic{font-size:19px}
+  .tabbar a.on{color:var(--text);font-weight:600}
+  .week{display:none}
+  .cl-note{display:none}
+  .cl-wrap{padding:0;background:#fff}
+  .phone{border:0;border-radius:0;box-shadow:none;width:100%;min-height:100vh}
+  .pop{position:fixed;left:8px;right:8px;width:auto;top:52px}
+  .bulk{bottom:80px}
+  .pipe{grid-template-columns:repeat(2,1fr)}
+  .tbl.resp thead{display:none}
+  .tbl.resp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  .tbl.resp td{display:block;border:0;padding:2px 4px}
+}
+@media (min-width:901px){.only-m{display:none!important}}
+@media (max-width:900px){.only-d{display:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ============ DATA ============ */
+// Имя агента: поменяйте здесь — изменится везде
+const ME={first:'Владислав',name:'Владислав Жмуров',ini:'ВЖ'};
+const RATES={EUR:1,USD:1.08,TRY:37.2,RUB:98}; // демо-курс, задаётся в настройках
+const SYM={EUR:'€',USD:'$',TRY:'₺',RUB:'₽'};
+const SRC={
+  tg:{n:'Telegram',s:'T',bg:'#d3e5ef',c:'#183347'},
+  wa:{n:'WhatsApp',s:'W',bg:'#dbeddb',c:'#1c3829'},
+  gd:{n:'Google Диск',s:'G',bg:'#fdecc8',c:'#402c1b'},
+  sh:{n:'sahibinden.com',s:'S',bg:'#fadec9',c:'#49290e'},
+  pr:{n:'prian.ru',s:'P',bg:'#e8deee',c:'#412454'},
+  mn:{n:'Вручную',s:'M',bg:'#e3e2e0',c:'#32302c'}
+};
+const DISTRICTS=['Махмутлар','Оба','Кестель','Каргыджак','Авсаллар','Тосмур','Джикджилли','Центр','Кале','Тепе'];
+const HUES=['#d3e5ef','#dbeddb','#fdecc8','#e8deee','#fadec9','#f5e0e9','#eee0da','#e3e2e0'];
+const EM=['🏙️','{i:waves}','🌴','🏡','🏖️','⛰️','{i:building}','🌅'];
+let P=[
+ {id:'AL-1024',cx:'Azura Park Residence',d:'Махмутлар',type:'Квартира',deal:'Продажа',rooms:'2+1',m2:[115,98],fl:[7,12],year:2023,sea:250,view:['Море','Бассейн'],aidat:55,furn:true,bath:2,status:'ok',checked:'02.12',vnj:true,badges:['Готово к заселению'],
+  src:[{k:'tg',ref:'@alanya_estate_ru',p:139000,c:'EUR',d:'03.12'},{k:'sh',ref:'ID 1190044521',p:5250000,c:'TRY',d:'01.12'},{k:'wa',ref:'Mahmutlar Homes · 214 уч.',p:142000,c:'EUR',d:'03.12'}],dup:'комплекс, планировка, м² ±5%, этаж, фото 0,94'},
+ {id:'AL-1031',cx:'Oba Garden Life',d:'Оба',type:'Квартира',deal:'Продажа',rooms:'1+1',m2:[62,51],fl:[2,6],year:2021,sea:900,view:['Бассейн'],aidat:35,furn:true,bath:1,status:'ok',checked:'30.11',vnj:false,badges:['Цена снижена'],old:124000,
+  src:[{k:'gd',ref:'Папка «Oba 2025»',p:118000,c:'EUR',d:'28.11'},{k:'pr',ref:'prian #4410022',p:129000,c:'USD',d:'25.11'}],dup:'комплекс, планировка, м² ±5%'},
+ {id:'AL-1040',cx:'Avsallar Palm Resort',d:'Авсаллар',type:'Квартира',deal:'Продажа',rooms:'1+1',m2:[58,47],fl:[3,5],year:2020,sea:150,view:['Бассейн','Сад'],aidat:40,furn:true,bath:1,status:'ok',checked:'30.11',vnj:false,badges:['Лучшая цена'],
+  src:[{k:'sh',ref:'ID 1182007711',p:3590000,c:'TRY',d:'01.12'},{k:'gd',ref:'Папка «Avsallar»',p:98000,c:'EUR',d:'19.11'},{k:'wa',ref:'Avsallar Homes · 190 уч.',p:99000,c:'EUR',d:'02.12'},{k:'tg',ref:'@turkey_flats',p:99500,c:'EUR',d:'02.12'}],dup:'комплекс, планировка, м² ±5%, этаж, фото 0,93'},
+ {id:'AL-1052',cx:'Tosmur Blue Bay',d:'Тосмур',type:'Квартира',deal:'Продажа',rooms:'2+1',m2:[110,92],fl:[4,8],year:2019,sea:300,view:['Море'],aidat:60,furn:false,bath:2,status:'check',checked:null,vnj:true,badges:[],
+  src:[{k:'sh',ref:'ID 1177320050',p:6860000,c:'TRY',d:'29.11'},{k:'pr',ref:'prian #4398112',p:199000,c:'USD',d:'21.11'}],dup:'комплекс, планировка, м² ±5%',warn:'Цены расходятся на 8% — уточните у продавца'},
+ {id:'AL-1066',cx:'Kestel Sky Line',d:'Кестель',type:'Пентхаус',deal:'Продажа',rooms:'3+1',m2:[190,160],fl:[9,9],year:2024,sea:400,view:['Море','Горы'],aidat:90,furn:true,bath:3,status:'ok',checked:'01.12',vnj:true,badges:['Новый','Срочно'],
+  src:[{k:'tg',ref:'@alanya_lux',p:298000,c:'EUR',d:'04.12'}],dup:null},
+ {id:'AL-1071',cx:'Cikcilli Garden Suites',d:'Джикджилли',type:'Квартира',deal:'Продажа',rooms:'3+1',m2:[150,128],fl:[1,5],year:2018,sea:1400,view:['Город','Сад'],aidat:45,furn:false,bath:2,status:'ok',checked:'27.11',vnj:true,badges:[],
+  src:[{k:'sh',ref:'ID 1169900321',p:7650000,c:'TRY',d:'26.11'},{k:'wa',ref:'Alanya Sale · 340 уч.',p:209000,c:'EUR',d:'27.11'}],dup:'комплекс, планировка, этаж'},
+ {id:'AL-1083',cx:'Kargıcak Stone Villas',d:'Каргыджак',type:'Вилла',deal:'Продажа',rooms:'4+1',m2:[260,220],fl:[3,3],year:2022,sea:1200,view:['Море','Горы'],aidat:0,furn:true,bath:4,status:'ok',checked:'29.11',vnj:true,badges:['Гражданство'],
+  src:[{k:'gd',ref:'Папка «Villas Kargicak»',p:720000,c:'EUR',d:'29.11'},{k:'tg',ref:'@villa_alanya',p:735000,c:'EUR',d:'30.11'}],dup:'комплекс, тип, м² ±5%, фото 0,91'},
+ {id:'AL-1090',cx:'Kale Marina View',d:'Кале',type:'Квартира',deal:'Продажа',rooms:'2+1',m2:[105,90],fl:[5,7],year:2017,sea:200,view:['Море'],aidat:70,furn:true,bath:2,status:'old',checked:null,vnj:true,badges:[],
+  src:[{k:'wa',ref:'Alanya Sale · 340 уч.',p:255000,c:'EUR',d:'08.11'}],dup:null,warn:'Нет обновлений 26 дней — возможно неактуально'},
+ {id:'AL-1102',cx:'Mahmutlar Sun Towers',d:'Махмутлар',type:'Квартира',deal:'Долгосрочная',rooms:'1+1',m2:[60,50],fl:[6,14],year:2020,sea:350,view:['Море'],aidat:40,furn:true,bath:1,status:'ok',checked:'03.12',vnj:false,badges:['Аренда'],rent:true,
+  src:[{k:'tg',ref:'@mahmutlar_rent',p:750,c:'EUR',d:'03.12'},{k:'wa',ref:'Rent Alanya · 520 уч.',p:780,c:'EUR',d:'02.12'}],dup:'комплекс, планировка, этаж'},
+ {id:'AL-1110',cx:'Oba Hills',d:'Оба',type:'Квартира',deal:'Посуточно/среднесрочная',rooms:'2+1',m2:[95,80],fl:[3,6],year:2022,sea:700,view:['Горы','Бассейн'],aidat:50,furn:true,bath:2,status:'ok',checked:'02.12',vnj:false,badges:['Аренда'],rent:true,
+  src:[{k:'tg',ref:'@oba_rent',p:1100,c:'EUR',d:'02.12'}],dup:null},
+ {id:'AL-1118',cx:'Tepe Modern',d:'Тепе',type:'Квартира',deal:'Продажа',rooms:'2+1',m2:[100,85],fl:[2,4],year:2025,sea:1800,view:['Горы','Город'],aidat:30,furn:false,bath:2,status:'check',checked:null,vnj:true,badges:['Новый','От застройщика'],
+  src:[{k:'gd',ref:'Папка «Tepe new»',p:165000,c:'EUR',d:'04.12'}],dup:null,warn:'ИИ не уверен в площади (уверенность 62%)'},
+ {id:'AL-1125',cx:'Güller Pınarı City',d:'Центр',type:'Квартира',deal:'Продажа',rooms:'1+1',m2:[65,55],fl:[6,9],year:2016,sea:450,view:['Город'],aidat:35,furn:true,bath:1,status:'ok',checked:'01.12',vnj:false,badges:[],
+  src:[{k:'pr',ref:'prian #4391700',p:141000,c:'USD',d:'20.11'},{k:'sh',ref:'ID 1186654402',p:4840000,c:'TRY',d:'30.11'}],dup:'комплекс, планировка, м² ±5%, этаж'},
+ {id:'AL-1131',cx:'Avsallar Green Valley',d:'Авсаллар',type:'Вилла',deal:'Продажа',rooms:'3+1',m2:[210,180],fl:[2,2],year:2021,sea:900,view:['Сад','Горы'],aidat:0,furn:false,bath:3,status:'ok',checked:'28.11',vnj:true,badges:[],
+  src:[{k:'wa',ref:'Villa Turkey · 120 уч.',p:410000,c:'EUR',d:'28.11'},{k:'mn',ref:'Добавил: Ольга',p:405000,c:'EUR',d:'29.11'}],dup:'тип, м² ±5%, фото 0,89'},
+ {id:'AL-1140',cx:'Kestel Beach Life',d:'Кестель',type:'Квартира',deal:'Продажа',rooms:'2+1',m2:[112,96],fl:[3,10],year:2023,sea:100,view:['Море','Бассейн'],aidat:75,furn:true,bath:2,status:'ok',checked:'04.12',vnj:true,badges:['Новый'],
+  src:[{k:'tg',ref:'@alanya_estate_ru',p:189000,c:'EUR',d:'04.12'},{k:'sh',ref:'ID 1191101870',p:7180000,c:'TRY',d:'03.12'}],dup:'комплекс, планировка, этаж, фото 0,96'},
+];
+P.forEach((p,i)=>{p.hue=HUES[i%HUES.length];p.em=p.type==='Вилла'?'🏡':p.type==='Пентхаус'?'🏙️':EM[i%EM.length];});
+const AGENTS=[{n:'Владислав Жмуров',i:'ВЖ',role:'Администратор'},{n:'Ольга Дёмина',i:'ОД',role:'Агент'},{n:'Елена Соколова',i:'ЕС',role:'Агент'},{n:'Mehmet Yılmaz',i:'MY',role:'Агент'}];
+const STAGES=['Новый лид','Подборка отправлена','Есть лайки','Назначен показ','Сделка','Отказ'];
+const STAGE_C=['gray','blue','purple','orange','green','red'];
+let C=[
+ {id:1,n:'Анна Ковалёва',lang:'RU',ph:'+7 916 ••• 21 40',tg:'@anna_k',st:2,ag:0,crit:'2+1, до €160 000, Махмутлар или Оба, вид на море',likes:1,dis:1,more:'ближе к морю, можно 1+1',upd:'сейчас'},
+ {id:2,n:'Markus Weber',lang:'EN',ph:'+49 171 ••• 08 33',st:3,ag:0,crit:'Villa 4+1, up to €750 000, citizenship',likes:2,dis:0,upd:'2 ч назад'},
+ {id:3,n:'Ayşe Demir',lang:'TR',ph:'+90 532 ••• 44 10',st:1,ag:3,crit:'Kiralık 2+1, uzun dönem, Cikcilli',likes:0,dis:0,upd:'вчера'},
+ {id:4,n:'Светлана Ким',lang:'RU',ph:'+7 701 ••• 12 90',st:2,ag:1,crit:'2+1 для семьи, школа рядом',likes:1,dis:2,more:'ближе к школе, можно 3+1',upd:'40 мин назад'},
+ {id:5,n:'Дмитрий и Ирина Орловы',lang:'RU',ph:'+7 903 ••• 77 15',st:0,ag:2,crit:'Пентхаус от 3+1, до €300 000',likes:0,dis:0,upd:'20 мин назад'},
+ {id:6,n:'Sarah Collins',lang:'EN',ph:'+44 7700 ••• 312',st:2,ag:2,crit:'1+1 for rental income, up to €120 000',likes:3,dis:2,upd:'3 ч назад'},
+ {id:7,n:'Fatma Kaya',lang:'TR',ph:'+90 541 ••• 63 02',st:3,ag:3,crit:'Satılık 1+1, Oba, €100 000’e kadar',likes:1,dis:0,upd:'1 ч назад'},
+ {id:8,n:'Игорь Литвинов',lang:'RU',ph:'+7 925 ••• 40 18',st:1,ag:1,crit:'Аренда на 3 месяца, вилла с бассейном',likes:0,dis:0,upd:'5 ч назад'},
+ {id:9,n:'Jan & Eva Novák',lang:'EN',ph:'+420 603 ••• 118',st:4,ag:2,crit:'2+1 sea view, up to €260 000',likes:2,dis:1,upd:'3 дня назад'},
+ {id:10,n:'Олег Петренко',lang:'RU',ph:'+380 67 ••• 55 21',st:5,ag:1,crit:'Вилла до €400 000',likes:0,dis:4,upd:'неделю назад'},
+];
+let REQ=[
+ {id:1,kind:'buy',txt:'Ищу 2+1 в Махмутларе или Кестеле, до 170 тыс €, обязательно вид на море. Наличные.',crit:['2+1','Махмутлар','Кестель','до €170 000','вид на море'],ct:'@igor_m_77',src:'tg',where:'Чат «Алания — недвижимость»',t:'15 мин назад',m:3},
+ {id:2,kind:'rent',txt:'Сниму 1+1 в Оба на зиму (дек–март), бюджет до 700 евро, можно с животными?',crit:['1+1','Оба','аренда 4 мес.','до €700/мес'],ct:'+7 9•• ••• 31 02',src:'wa',where:'Rent Alanya · 520 уч.',t:'1 ч назад',m:1},
+ {id:3,kind:'buy',txt:'Looking for a villa for citizenship, 4+1, private pool, budget 600–800k',crit:['Вилла','4+1','бассейн','€600–800k','гражданство'],ct:'+44 7•• ••• 410',src:'wa',where:'Alanya Expats · 880 уч.',t:'2 ч назад',m:1},
+ {id:4,kind:'buy',txt:'Kardeşim için 1+1 arıyoruz, merkeze yakın, 120 bin € civarı',crit:['1+1','Центр','~€120 000'],ct:'+90 5•• ••• 22 81',src:'tg',where:'@alanya_emlak',t:'3 ч назад',m:2},
+ {id:5,kind:'rent',txt:'Нужна квартира 2+1 на длительный срок в Тосмуре или Кестеле, семья с ребёнком, до 900€',crit:['2+1','Тосмур','Кестель','долгосрочно','до €900/мес'],ct:'@olga_family',src:'tg',where:'Чат «Аренда Алания»',t:'вчера',m:0},
+ {id:6,kind:'buy',txt:'Купим 3+1 под ВНЖ, до 220к, район не важен, лишь бы до моря не больше км',crit:['3+1','ВНЖ','до €220 000','до моря ≤ 1 км'],ct:'+7 9•• ••• 08 64',src:'wa',where:'Mahmutlar Homes · 214 уч.',t:'вчера',m:1},
+];
+
+const IMG_OUT=['photo-1648644788905-6f13219b59fe', 'photo-1569660072562-48a035e65c30', 'photo-1694683778210-a6518cd8af34', 'photo-1659869191347-3a9e85c1252d', 'photo-1574968641537-9c0615d1ec0e', 'photo-1663608173526-30c5c596d656', 'photo-1702830499141-a0634d87d6af', 'photo-1666728870344-a56c5136d0f2'];const IMG_IN=['photo-1779903726785-7cf25bed78f7', 'photo-1777017246552-8b0e36b92d52', 'photo-1774423864869-702b21c2490a', 'photo-1763689389852-3f050e1750a3', 'photo-1741550156202-d9624dbe1e3d', 'photo-1779942578833-5f00dc79d6d1', 'photo-1759299983523-d883f6ecf097', 'photo-1763506425614-cdfee3349eff'];
+const U=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w||900}&q=70`;
+const bg=(o,i=0,w)=>{const k=P.indexOf(o);const id=i===0?IMG_OUT[k%IMG_OUT.length]:IMG_IN[(k+i)%IMG_IN.length];return `#dcdcd8 url('${U(id,w)}') center/cover no-repeat`};
+const today=new Date(2026,11,4);
+let SH=[
+ {id:1,c:2,obj:['AL-1083','AL-1131'],day:4,h:10,ag:0,st:'plan'},
+ {id:2,c:7,obj:['AL-1031'],day:4,h:13,ag:3,st:'plan'},
+ {id:3,c:9,obj:['AL-1090','AL-1052'],day:4,h:16,ag:2,st:'plan'},
+ {id:4,c:6,obj:['AL-1040','AL-1031'],day:3,h:12,ag:2,st:'done'},
+ {id:5,c:4,obj:['AL-1071'],day:2,h:16,ag:1,st:'done'},
+ {id:6,c:10,obj:['AL-1083'],day:1,h:10,ag:1,st:'cancel'},
+ {id:7,c:5,obj:['AL-1066'],day:5,h:11,ag:2,st:'plan'},
+ {id:8,c:8,obj:['AL-1110'],day:6,h:15,ag:1,st:'moved'},
+];
+let FEED=[
+ {ic:'{i:heart}',t:'<b>Анна Ковалёва</b> отметила «Нравится»: Azura Park Residence, 2+1',w:'2 мин',c:1},
+ {ic:'{i:eye}',t:'<b>Анна Ковалёва</b> открыла подборку «Махмутлар и Оба, до €160k»',w:'6 мин',c:1},
+ {ic:'{i:refresh}',t:'<b>Светлана Ким</b> просит подобрать ещё: «ближе к школе, можно 3+1»',w:'40 мин',c:4},
+ {ic:'{i:cal}',t:'<b>Markus Weber</b> выбрал показ: сегодня 10:00 · Kargıcak Stone Villas',w:'2 ч',c:2},
+ {ic:'{i:download}',t:'Новых объектов: <b>27</b>, дублей склеено автоматически: <b>19</b>',w:'3 ч'},
+ {ic:'{i:inbox}',t:'Новый запрос из Telegram: «2+1 в Махмутларе до 170 тыс €»',w:'15 мин',go:'requests'},
+];
+let SELS=[
+ {id:1,client:1,title:'Махмутлар и Оба, до €160k',lang:'RU',cur:'EUR',items:[{id:'AL-1024',m:5},{id:'AL-1031',m:5},{id:'AL-1040',m:10},{id:'AL-1140',m:'c',cp:199000},{id:'AL-1125',m:5},{id:'AL-1052',m:5}],opened:3,sent:'03.12',likes:['AL-1024'],dis:['AL-1031']},
+ {id:2,client:6,title:'1+1 под аренду, до €120k',lang:'EN',cur:'EUR',items:[{id:'AL-1040',m:5},{id:'AL-1031',m:5},{id:'AL-1125',m:5}],opened:5,sent:'01.12',likes:['AL-1040','AL-1031','AL-1125'],dis:[]},
+ {id:3,client:2,title:'Villas for citizenship',lang:'EN',cur:'EUR',items:[{id:'AL-1083',m:5},{id:'AL-1131',m:7}],opened:2,sent:'29.11',likes:['AL-1083','AL-1131'],dis:[]},
+];
+const SOURCES=[
+ {k:'tg',name:'Telegram',how:'Telethon от аккаунта-читателя · 23 канала и чата',st:'ok',every:'в реальном времени',stat:[['Сообщений за сутки','1 184'],['С объектами','142'],['Запросов клиентов','9']]},
+ {k:'wa',name:'WhatsApp',how:'Шлюз на отдельном номере (только чтение) + экспорт чатов · 14 групп',st:'ok',every:'в реальном времени',stat:[['Сообщений за сутки','2 341'],['С объектами','318'],['Запросов клиентов','12']],note:'Неофициальное подключение: риск блокировки номера'},
+ {k:'gd',name:'Google Диск',how:'Drive API, только чтение · 6 папок агентов',st:'ok',every:'каждые 15 мин',stat:[['Файлов','4 120'],['Новых','57'],['Объектов','611']]},
+ {k:'mn',name:'Вручную и по ссылке',how:'Форма агента; ссылка на sahibinden / prian → разбор одной страницы',st:'ok',every:'по запросу',stat:[['За неделю','34'],['Из ссылок','21'],['Ошибок','0']]},
+ {k:'sh',name:'sahibinden.com — массовый сбор',how:'Только после решения: партнёрский доступ или парсер под аккаунтом',st:'wait',every:'выключено',stat:[['Объявлений','—'],['Новых','—'],['Ошибок','—']],note:'Правила площадки запрещают парсинг. Нужен партнёрский доступ.'},
+ {k:'pr',name:'prian.ru',how:'Партнёрская XML-выгрузка (запрошена)',st:'wait',every:'выключено',stat:[['Объявлений','—'],['Новых','—'],['Ошибок','—']]},
+];
+/* ============ I18N (интерфейс) ============ */
+const I18N={
+ ru:{today:'Сегодня',catalog:'Каталог',sels:'Подборки',crm:'Клиенты',requests:'Запросы',complexes:'Комплексы',calendar:'Показы',ai:'ИИ-поиск',sources:'Источники',admin:'Админка',settings:'Профиль',more:'Ещё',work:'Работа',data:'Данные',search:'Комплекс, район или ID',clientView:'Открыть как клиент'},
+ en:{today:'Today',catalog:'Catalog',sels:'Selections',crm:'Clients',requests:'Requests',complexes:'Complexes',calendar:'Viewings',ai:'AI search',sources:'Sources',admin:'Admin',settings:'Profile',more:'More',work:'Work',data:'Data',search:'Complex, district or ID',clientView:'Open as client'},
+ tr:{today:'Bugün',catalog:'Katalog',sels:'Seçkiler',crm:'Müşteriler',requests:'Talepler',complexes:'Siteler',calendar:'Gösterimler',ai:'YZ arama',sources:'Kaynaklar',admin:'Yönetim',settings:'Profil',more:'Daha fazla',work:'Çalışma',data:'Veri',search:'Site, bölge veya ID',clientView:'Müşteri gibi aç'}
+};
+/* ============ STATE ============ */
+const S={route:'today',cur:'EUR',ui:'ru',sel:new Set(),f:{deal:'Все',d:new Set(),rooms:new Set(),type:new Set(),view:new Set(),maxP:'',sea:'',status:new Set(['ok','check']),src:new Set(),q:''},sort:'cheap',vmode:'grid',fOpen:false,activeSel:1,reqTab:'buy',crmMine:false,calView:'week',adminTab:'check',chat:[],complex:null,pop:false,
+  cl:{idx:0,liked:[],dis:[],done:false,day:null,time:null,booked:false,more:false,lang:null}};
+const t=k=>(I18N[S.ui][k]||I18N.ru[k]||k);
+
+const ICON={
+home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+folder:'<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+inbox:'<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+building:'<rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6M7 7h2M7 11h2M7 15h2M17 13h1M17 17h1"/>',
+spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+heart:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+waves:'<path d="M2 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+camera:'<path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="1"/><path d="m16 10 5-3v10l-5-3"/>',
+flask:'<path d="M9 3h6M10 3v6L4 20h16l-6-11V3"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+archive:'<rect x="3" y="4" width="18" height="4"/><path d="M5 8v12h14V8M10 12h4"/>',
+ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+msg:'<path d="M4 5h16v11H9l-5 4z"/>',
+file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
+share:'<path d="M12 15V3M7 8l5-5 5 5M5 13v8h14v-8"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+send:'<path d="m21 3-9 18-2-8-8-2z"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+check:'<path d="m5 12 5 5L20 7"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>',
+book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const I=(n,sz)=>`<svg class="i" width="${sz||16}" height="${sz||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[n]||''}</svg>`;
+const icz=h=>h.replace(/\{i:(\w+)\}/g,(m,n)=>I(n));
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const byId=id=>P.find(p=>p.id===id);
+const eur=(p,c)=>p/RATES[c];
+const minSrc=o=>o.src.reduce((a,s)=>eur(s.p,s.c)<eur(a.p,a.c)?s:a);
+const minEUR=o=>Math.round(eur(minSrc(o).p,minSrc(o).c));
+function money(e,cur=S.cur){const v=e*RATES[cur];return SYM[cur]+(cur==='EUR'||cur==='USD'?' ':'')+Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')}
+function moneyRaw(p,c){return SYM[c]+' '+Math.round(p).toLocaleString('ru-RU').replace(/ /g,' ')}
+const ceil500=v=>Math.ceil(v/500)*500;
+function clientPrice(it){const o=byId(it.id),b=minEUR(o);return it.m==='c'?it.cp:ceil500(b*(1+it.m/100))}
+const sd=k=>`<span class="sd" title="${SRC[k].n}" style="background:${SRC[k].bg};color:${SRC[k].c}">${SRC[k].s}</span>`;
+const stTag=s=>s==='ok'?'<span class="tag green">{i:check} Актуально</span>':s==='check'?'<span class="tag yellow">Требует проверки</span>':'<span class="tag red">Неактуально?</span>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const el=document.createElement('div');el.className='toast';el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
+const priceSuffix=o=>o.rent?' <span class="muted small">/мес</span>':'';
+/* AI summary templates (RU/EN/TR) */
+function summary(o,l){
+ const T={
+  ru:{sea:m=>`До моря ${m} м`,vs:'Вид на море',vb:'Вид на бассейн',vm:'Вид на горы',furn:'Полностью с мебелью и техникой',new:y=>`Новый дом, ${y} год`,aid:a=>`Низкий айдат: €${a}/мес`,vnj:'Подходит для ВНЖ',big:m=>`Просторная: ${m} м²`,pool:'Бассейн в комплексе'},
+  en:{sea:m=>`${m} m to the sea`,vs:'Sea view',vb:'Pool view',vm:'Mountain view',furn:'Fully furnished and equipped',new:y=>`New building, ${y}`,aid:a=>`Low maintenance fee: €${a}/mo`,vnj:'Eligible for residence permit',big:m=>`Spacious: ${m} m²`,pool:'Pool in the complex'},
+  tr:{sea:m=>`Denize ${m} m`,vs:'Deniz manzarası',vb:'Havuz manzarası',vm:'Dağ manzarası',furn:'Tam eşyalı',new:y=>`Yeni bina, ${y}`,aid:a=>`Düşük aidat: €${a}/ay`,vnj:'İkamet iznine uygun',big:m=>`Geniş: ${m} m²`,pool:'Sitede havuz'}
+ }[l];
+ const r=[];
+ if(o.sea<=500)r.push(T.sea(o.sea));
+ if(o.view.includes('Море'))r.push(T.vs);else if(o.view.includes('Бассейн'))r.push(T.vb);else if(o.view.includes('Горы'))r.push(T.vm);
+ if(o.furn)r.push(T.furn);
+ if(o.year>=2022)r.push(T.new(o.year));
+ if(o.aidat&&o.aidat<=55)r.push(T.aid(o.aidat));
+ if(o.m2[0]>=140)r.push(T.big(o.m2[0]));
+ if(o.vnj&&r.length<5)r.push(T.vnj);
+ if(r.length<3&&o.sea>500)r.push(T.sea(o.sea));
+ if(r.length<3)r.push(T.pool);
+ return r.slice(0,5);
+}
+/* ============ ROUTER ============ */
+const NAV=[
+ {sec:'work'},{k:'today',ic:'{i:home}'},{k:'catalog',ic:'{i:grid}',cnt:()=>P.filter(p=>p.status!=='old').length},{k:'sels',ic:'{i:folder}',cnt:()=>SELS.length},{k:'crm',ic:'{i:users}',cnt:()=>C.filter(c=>c.st<4).length},{k:'calendar',ic:'{i:cal}'},{k:'requests',ic:'{i:inbox}',cnt:()=>REQ.length},
+ {sec:'data'},{k:'complexes',ic:'{i:building}'},{k:'ai',ic:'{i:spark}'},{k:'sources',ic:'{i:plug}'},{k:'admin',ic:'{i:sliders}'},{k:'settings',ic:'{i:user}'}
+];
+function go(r){location.hash=r}
+window.addEventListener('hashchange',()=>{S.route=(location.hash.slice(1)||'today');S.pop=false;modal=null;if(S.route!=='complexes')S.complex=null;render();window.scrollTo(0,0)});
+/* ============ SHELL ============ */
+function shell(inner,crumb){
+ const navHtml=NAV.map(n=>n.sec?`<div class="sec">${t(n.sec)}</div>`:`<a href="#${n.k}" class="${S.route.split('/')[0]===n.k?'on':''}"><span class="ic">${n.ic}</span>${t(n.k)}${n.cnt?`<span class="cnt">${n.cnt()}</span>`:''}</a>`).join('');
+ const tb=[['today','{i:home}'],['catalog','{i:grid}'],['sels','{i:folder}'],['crm','{i:users}'],['more','{i:menu}']].map(([k,ic])=>`<a href="#${k}" class="${S.route===k||(k==='more'&&['calendar','requests','complexes','ai','sources','admin','settings'].includes(S.route.split('/')[0]))?'on':''}"><span class="ic">${ic}</span>${t(k)}</a>`).join('');
+ return `<div class="app">
+ <aside class="side">
+  <div class="ws"><div class="logo">E</div><div>ESTR<small>Недвижимость Алании</small></div></div>
+  <nav class="nav">${navHtml}</nav>
+  <div class="foot">
+   <a class="btn ghost" style="width:100%;justify-content:flex-start" href="#client">{i:eye} ${t('clientView')}</a>
+   <div class="row" style="padding:8px"><div class="ava" style="width:26px;height:26px;font-size:11px">ВЖ</div><div style="line-height:1.2"><div style="font-weight:500">Владислав Жмуров</div><div class="small muted">Администратор</div></div></div>
+  </div>
+ </aside>
+ <div class="main">
+  <div class="top">
+   <div class="crumb">${crumb}</div><div class="sp"></div>
+   <div class="search"><span>{i:search}</span><input id="gsearch" placeholder="${t('search')}" value="${esc(S.f.q)}"></div>
+   <div class="seg hide-m">${['EUR','USD','TRY','RUB'].map(c=>`<button data-cur="${c}" class="${S.cur===c?'on':''}">${SYM[c]}</button>`).join('')}</div>
+   <div class="seg">${['ru','en','tr'].map(l=>`<button data-ui="${l}" class="${S.ui===l?'on':''}">${l.toUpperCase()}</button>`).join('')}</div>
+   <div style="position:relative"><button class="icon-btn" data-act="bell">{i:bell}<span class="dot"></span></button>${S.pop?`<div class="pop"><div class="row between" style="padding:6px 8px"><b>Уведомления</b><span class="small muted">доставка &lt; 1 мин</span></div>${FEED.map(f=>`<div class="list-item" data-feed="${f.c||''}" data-go="${f.go||''}" style="cursor:pointer"><span class="ic">${f.ic}</span><div style="flex:1">${f.t}<div class="small light">${f.w} назад</div></div></div>`).join('')}</div>`:''}</div>
+  </div>
+  ${inner}
+ </div>
+ <nav class="tabbar">${tb}</nav>
+</div>`;
+}
+/* ============ VIEWS ============ */
+function vToday(){
+ const sh=SH.filter(s=>s.day===4).sort((a,b)=>a.h-b.h);
+ const matches=P.filter(p=>['AL-1140','AL-1066','AL-1118'].includes(p.id));
+ return `<div class="page">
+ <h1>Добрый день, ${ME.first}</h1>
+ <p class="sub">Пятница, 4 декабря · ${sh.length} показа сегодня · 2 клиента ждут ответа</p>
+ <div class="row wrap" style="margin:-6px 0 22px"><a class="btn dark" href="#sels">{i:plus} Новая подборка</a><a class="btn" href="#catalog">{i:grid} Открыть каталог</a><a class="btn" href="#client">{i:eye} Ссылка глазами клиента</a></div>
+ <div class="kpis">
+  <div class="kpi"><div class="l">Сборка подборки</div><div class="v">2:40 <span class="small muted" style="font-weight:400">мин</span></div><span class="tag green">цель &lt; 3 мин</span></div>
+  <div class="kpi"><div class="l">Дублей склеено</div><div class="v">78%</div><span class="tag green">цель 70–80%</span></div>
+  <div class="kpi"><div class="l">Отклик на ссылки</div><div class="v">44%</div><span class="tag green">цель 35–50%</span></div>
+  <div class="kpi"><div class="l">Реакция агента</div><div class="v">38 <span class="small muted" style="font-weight:400">сек</span></div><span class="tag green">цель &lt; 1 мин</span></div>
+ </div>
+ <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)" id="tgrid">
+  <div class="card pad"><div class="row between"><h2>Что делают клиенты</h2><a class="small muted" href="#crm">Все клиенты →</a></div>
+   ${FEED.map(f=>`<div class="list-item" data-feed="${f.c||''}" data-go="${f.go||''}" style="cursor:pointer"><span class="ic">${f.ic}</span><div style="flex:1">${f.t}</div><span class="small light">${f.w}</span></div>`).join('')}
+  </div>
+  <div class="grid" style="gap:16px;align-content:start">
+   <div class="card pad"><div class="row between"><h2>Показы сегодня</h2><a class="small muted" href="#calendar">Календарь →</a></div>
+    ${sh.map(s=>`<div class="list-item"><b style="width:46px">${s.h}:00</b><div style="flex:1"><div>${C.find(c=>c.id===s.c).n}</div><div class="small muted">${s.obj.map(i=>byId(i).cx).join(', ')}</div></div><span class="ava" style="width:24px;height:24px;font-size:10px">${AGENTS[s.ag].i}</span></div>`).join('')||'<p class="muted">Показов нет</p>'}
+   </div>
+   <div class="card pad"><div class="row between"><h2>Проверить вручную</h2><a class="small muted" href="#admin">Очередь →</a></div>
+    ${P.filter(p=>p.status!=='ok').map(p=>`<div class="list-item" data-obj="${p.id}" style="cursor:pointer"><span class="ic">${p.status==='check'?'{i:alert}':'{i:alert}'}</span><div style="flex:1"><div>${p.cx}</div><div class="small muted">${p.warn||''}</div></div></div>`).join('')}
+   </div>
+  </div>
+ </div>
+ <div class="card pad" style="margin-top:16px"><div class="row between"><h2>Совпадения для ваших покупателей</h2><span class="small muted">новые объекты под критерии</span></div>
+  <div class="cards" style="margin-top:6px">${matches.map(p=>pcard(p,'Подходит: '+(p.id==='AL-1140'?'Анна Ковалёва':p.id==='AL-1066'?'Орловы':'Светлана Ким'))).join('')}</div>
+ </div>
+ <div class="card pad" style="margin-top:16px"><div class="row between"><h2>Источники</h2><a class="small muted" href="#sources">Настроить →</a></div>
+  <div class="row wrap" style="gap:16px">${SOURCES.slice(0,4).map(s=>`<div class="row">${sd(s.k)}<span>${s.name}</span><span class="tag ${s.st==='ok'?'green':'gray'}">${s.st==='ok'?'работает':'выкл.'}</span></div>`).join('')}</div>
+ </div>
+ </div>`;
+}
+function pcard(p,extra){
+ const m=minEUR(p),sel=S.sel.has(p.id);
+ return `<div class="pcard" data-obj="${p.id}">
+  <div class="cover" style="background:${bg(p)}"><span class="em"></span>
+   <div class="tags">${p.src.length>1?`<span class="tag" style="background:#fff">{i:link} ${p.src.length} источника → 1</span>`:''}${p.badges.slice(0,2).map(b=>`<span class="tag ${b==='Срочно'?'red':b==='Цена снижена'?'orange':b==='Аренда'?'blue':'purple'}">${b}</span>`).join('')}</div>
+  </div>
+  <button class="sel-box ${sel?'on':''}" data-pick="${p.id}" title="Выбрать">${sel?'{i:check}':''}</button>
+  <div class="body">
+   <div class="price">${money(m)}${priceSuffix(p)}${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>
+   <div style="font-weight:500;margin-top:2px">${p.rooms} · ${p.type} · ${p.m2[0]} м²</div>
+   <div class="muted small">{i:pin} ${p.cx}, ${p.d}</div>
+   <div class="row between" style="margin-top:8px"><span class="small muted">{i:waves} ${p.sea} м · ${p.fl[0]}/${p.fl[1]} эт.</span><div class="src-dots">${p.src.map(s=>sd(s.k)).join('')}</div></div>
+   ${extra?`<div style="margin-top:8px"><span class="tag blue">{i:user} ${extra}</span></div>`:''}
+  </div></div>`;
+}
+function filtered(){
+ const f=S.f;let r=P.filter(p=>{
+  if(f.deal==='Продажа'&&p.deal!=='Продажа')return false;
+  if(f.deal==='Аренда'&&!p.rent)return false;
+  if(f.d.size&&!f.d.has(p.d))return false;
+  if(f.rooms.size&&!f.rooms.has(p.rooms))return false;
+  if(f.type.size&&!f.type.has(p.type))return false;
+  if(f.view.size&&![...f.view].some(v=>p.view.includes(v)))return false;
+  if(f.maxP&&minEUR(p)>+f.maxP/RATES[S.cur])return false;
+  if(f.sea&&p.sea>+f.sea)return false;
+  if(f.status.size&&!f.status.has(p.status))return false;
+  if(f.src.size&&!p.src.some(s=>f.src.has(s.k)))return false;
+  if(f.q){const q=f.q.toLowerCase();if(!(p.cx+' '+p.d+' '+p.id+' '+p.rooms).toLowerCase().includes(q))return false}
+  return true});
+ const s={cheap:(a,b)=>minEUR(a)-minEUR(b),exp:(a,b)=>minEUR(b)-minEUR(a),new:(a,b)=>b.year-a.year,area:(a,b)=>b.m2[0]-a.m2[0],sea:(a,b)=>a.sea-b.sea}[S.sort];
+ return r.sort(s);
+}
+function chipSet(name,vals,set,labels){return `<div class="chips">${vals.map((v,i)=>`<button class="chip ${set.has(v)?'on':''}" data-fset="${name}" data-v="${esc(v)}">${labels?labels[i]:v}</button>`).join('')}</div>`}
+function vCatalog(){
+ const r=filtered(),f=S.f;
+ const dup=P.reduce((a,p)=>a+p.src.length,0);
+ return `<div class="page wide" style="max-width:1400px">
+ <div class="row between wrap"><div><h1>Каталог объектов</h1><p class="sub">${P.length} объектов из ${dup} карточек источников · дубли склеены, показана минимальная цена</p></div>
+ <div class="row"><button class="btn" data-act="addobj">{i:plus} Добавить объект</button><button class="btn" data-act="addlink">{i:link} Импорт по ссылке</button></div></div>
+ <div class="tabs">${['Все','Продажа','Аренда'].map(d=>`<button class="${f.deal===d?'on':''}" data-deal="${d}">${d}</button>`).join('')}<button data-act="favs">{i:star} Избранное</button></div>
+ <div class="row only-m" style="margin-bottom:12px"><button class="btn" data-act="ftoggle">{i:sliders} Фильтры ${S.fOpen?'▲':'▼'}</button></div>
+ <div class="cat">
+  <aside class="filters ${S.fOpen?'open':''}">
+   <div class="fgroup"><h4>Район</h4>${chipSet('d',DISTRICTS,f.d)}</div>
+   <div class="fgroup"><h4>Тип</h4>${chipSet('type',['Квартира','Пентхаус','Вилла','Коммерция','Участок'],f.type)}</div>
+   <div class="fgroup"><h4>Планировка</h4>${chipSet('rooms',['1+0','1+1','2+1','3+1','4+1'],f.rooms)}</div>
+   <div class="fgroup"><h4>Цена до, ${SYM[S.cur]}</h4><input class="in" type="number" placeholder="любая" data-fin="maxP" value="${f.maxP}"></div>
+   <div class="fgroup"><h4>До моря</h4><select class="in" data-fin="sea"><option value="">не важно</option>${[200,500,1000,2000].map(v=>`<option value="${v}" ${f.sea==v?'selected':''}>до ${v} м</option>`).join('')}</select></div>
+   <div class="fgroup"><h4>Вид</h4>${chipSet('view',['Море','Горы','Бассейн','Город','Сад'],f.view)}</div>
+   <div class="fgroup"><h4>Актуальность</h4>${chipSet('status',['ok','check','old'],f.status,['Актуально','Требует проверки','Неактуально'])}</div>
+   <div class="fgroup"><h4>Источник</h4>${chipSet('src',Object.keys(SRC),f.src,Object.values(SRC).map(s=>s.n))}</div>
+   <div class="fgroup"><h4>Цель покупки</h4><div class="chips"><button class="chip">ВНЖ</button><button class="chip">Гражданство</button><button class="chip">Инвестиция</button></div></div>
+   <button class="btn sm" data-act="freset">Сбросить фильтры</button>
+  </aside>
+  <section>
+   <div class="row between wrap" style="margin-bottom:12px"><span class="muted">Найдено <b style="color:var(--text)">${r.length}</b></span>
+    <div class="row"><select class="in" style="width:auto" data-act="sort">${[['cheap','Сначала дешевле'],['exp','Сначала дороже'],['new','Новые'],['area','По площади'],['sea','Ближе к морю']].map(([k,l])=>`<option value="${k}" ${S.sort===k?'selected':''}>${l}</option>`).join('')}</select>
+    <div class="seg"><button class="${S.vmode==='grid'?'on':''}" data-vmode="grid">▦</button><button class="${S.vmode==='list'?'on':''}" data-vmode="list">{i:menu}</button></div></div></div>
+   ${S.vmode==='grid'?`<div class="cards">${r.map(p=>pcard(p)).join('')}</div>`:
+   `<div class="card" style="overflow:auto"><table class="tbl resp"><thead><tr><th></th><th>Объект</th><th>Район</th><th>Планировка</th><th>м²</th><th>До моря</th><th>Мин. цена</th><th>Источники</th><th>Статус</th></tr></thead><tbody>${r.map(p=>`<tr class="click" data-obj="${p.id}"><td><button class="sel-box ${S.sel.has(p.id)?'on':''}" style="position:static" data-pick="${p.id}">${S.sel.has(p.id)?'{i:check}':''}</button></td><td><b>${p.cx}</b> <span class="light small">${p.id}</span></td><td>${p.d}</td><td>${p.rooms}</td><td>${p.m2[0]}</td><td>${p.sea} м</td><td><b>${money(minEUR(p))}</b>${p.rent?'/мес':''}</td><td><div class="src-dots">${p.src.map(s=>sd(s.k)).join('')}</div></td><td>${stTag(p.status)}</td></tr>`).join('')}</tbody></table></div>`}
+   ${r.length?'':'<div class="callout"><span>{i:search}</span><div>По этим фильтрам ничего нет. Уберите часть фильтров.</div></div>'}
+  </section>
+ </div>
+ ${S.sel.size?`<div class="bulk"><span>Выбрано: <b>${S.sel.size}</b></span><button class="btn sm" data-act="bulkadd">{i:folder} В подборку</button><button class="btn sm" style="background:none;color:#fff;border-color:#555" data-act="bulkclear">Снять</button></div>`:''}
+ </div>`;
+}
+function vSels(){
+ const s=SELS.find(x=>x.id===S.activeSel)||SELS[0];
+ const cl=C.find(c=>c.id===s.client);
+ const sumSrc=s.items.reduce((a,it)=>a+minEUR(byId(it.id)),0),sumCl=s.items.reduce((a,it)=>a+clientPrice(it),0);
+ const pct=sumSrc?((sumCl/sumSrc-1)*100).toFixed(1):0;
+ return `<div class="page wide" style="max-width:1440px">
+ <div class="row between wrap"><div><h1>Подборка для клиента</h1><p class="sub">Три шага: выберите объекты → задайте цену для клиента → отправьте ссылку.</p></div>
+  <div class="row"><select class="in" style="width:auto" data-act="pickSel">${SELS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${C.find(k=>k.id===x.client).n} — ${x.title}</option>`).join('')}</select><button class="btn" data-act="newsel">{i:plus} Новая</button></div></div>
+
+ <div class="selhead">
+  <div class="ava" style="width:44px;height:44px">${cl.n.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+  <div style="flex:1;min-width:220px"><div class="row" style="gap:8px"><b style="font-size:16px">${cl.n}</b><span class="tag gray">${cl.lang}</span><span class="tag ${STAGE_C[cl.st]}">${STAGES[cl.st]}</span></div>
+   <div class="muted">Запрос: ${cl.crit}</div>${cl.more?`<div class="small" style="color:#9a5b13;margin-top:2px">{i:refresh} Просит ещё: «${cl.more}» — <a href="#catalog">подобрать в каталоге</a></div>`:''}</div>
+  <div><label class="fl">Клиент</label><select class="in" data-selfield="client">${C.map(c=>`<option value="${c.id}" ${c.id===s.client?'selected':''}>${c.n}</option>`).join('')}</select></div>
+ </div>
+
+ <div class="grid" style="grid-template-columns:minmax(0,1fr) 340px;align-items:start" id="selgrid">
+  <div>
+   <div class="row between" style="margin-bottom:10px"><div class="step" style="margin:0"><b>1</b> Объекты в подборке · ${s.items.length}</div><a class="btn sm" href="#catalog">{i:plus} Добавить из каталога</a></div>
+   <div class="step"><b>2</b> Цена для клиента = минимальная цена среди источников + ваша наценка. Цену источника клиент не увидит.</div>
+   ${s.items.map((it,i)=>{const o=byId(it.id),b=minEUR(o),cp=clientPrice(it),r=s.likes.includes(o.id)?'<span class="tag green">{i:heart} Нравится</span>':s.dis.includes(o.id)?'<span class="tag red">{i:x} Не нравится</span>':'<span class="tag gray">Не смотрел</span>';return `<div class="sitem">
+    <div class="ph" style="background:${bg(o,0,400)}" data-obj="${o.id}"></div>
+    <div style="min-width:0"><div class="row between"><b style="font-size:15px;cursor:pointer" data-obj="${o.id}">${o.cx}</b><button class="btn sm ghost" data-rm="${i}" title="Убрать">{i:x}</button></div>
+     <div class="muted">${o.type} ${o.rooms} · ${o.m2[0]} м² · ${o.d} · ${o.sea} м до моря</div>
+     <div class="row wrap" style="gap:6px;margin-top:8px">${r}<span class="tag gray">{i:link} ${o.src.length} ${o.src.length>1?'источника':'источник'}</span><div class="src-dots">${o.src.map(x=>sd(x.k)).join('')}</div></div></div>
+    <div class="calcwrap"><div class="calc">
+     <div><div class="lbl">Источник {i:lock}</div><div class="big muted">${money(b,'EUR')}</div></div>
+     <div class="muted">{i:arrow}</div>
+     <div style="text-align:right"><div class="lbl">Клиенту</div><div class="big">${money(cp,s.cur)}</div></div>
+    </div>
+    <div class="row between" style="margin-top:8px"><div class="row" style="gap:4px">${[5,10].map(m=>`<button class="chip ${it.m===m?'on':''}" data-mk="${i}" data-v="${m}">+${m}%</button>`).join('')}<button class="chip ${it.m==='c'?'on':''}" data-mk="${i}" data-v="c">Своя цена</button></div><span class="small" style="color:var(--acc);font-weight:600">+${money(cp-b,'EUR')}</span></div>
+    ${it.m==='c'?`<input class="in" style="margin-top:6px" type="number" data-cp="${i}" value="${it.cp}">`:''}</div>
+   </div>`}).join('')||'<div class="callout">{i:info} Подборка пуста — добавьте объекты из каталога.</div>'}
+  </div>
+  <aside class="sumbox">
+   <div class="step"><b>3</b> Отправка клиенту</div>
+   <label class="fl">Язык страницы клиента</label><div class="seg" style="margin-bottom:10px">${['RU','EN','TR'].map(l=>`<button data-sellang="${l}" class="${s.lang===l?'on':''}">${l}</button>`).join('')}</div>
+   <label class="fl">Валюта для клиента</label><div class="seg" style="margin-bottom:14px">${['EUR','USD','TRY','RUB'].map(c=>`<button data-selcur="${c}" class="${s.cur===c?'on':''}">${SYM[c]}</button>`).join('')}</div>
+   <table class="prop-tbl" style="margin-bottom:12px"><tr><td>Объектов</td><td><b>${s.items.length}</b></td></tr><tr><td>По источникам</td><td>${money(sumSrc,'EUR')}</td></tr><tr><td>Для клиента</td><td><b>${money(sumCl,s.cur)}</b></td></tr><tr><td>Ваша наценка</td><td><b style="color:var(--acc)">+${money(sumCl-sumSrc,'EUR')}</b> <span class="small muted">(${pct}%)</span></td></tr></table>
+   <input class="in" readonly value="estr.app/s/${cl.n.split(' ')[0].toLowerCase()}-k7x29q" style="margin-bottom:8px">
+   <button class="btn dark" style="width:100%;justify-content:center;padding:9px" data-act="copy">{i:copy} Скопировать ссылку</button>
+   <div class="row" style="margin-top:8px"><button class="btn" style="flex:1;justify-content:center" data-act="wa">{i:msg} WhatsApp</button><button class="btn" style="flex:1;justify-content:center" data-act="tgsend">{i:send} Telegram</button></div>
+   <a class="btn" style="width:100%;justify-content:center;margin-top:8px" href="#client" data-act="asclient">{i:eye} Как увидит клиент</a>
+   <div class="hr"></div>
+   <div class="small muted">Отправлено ${s.sent} · открыта ${s.opened} раза · ссылка действует 30 дней</div>
+   <div class="row" style="gap:6px;margin-top:6px"><span class="tag green">{i:heart} ${s.likes.length}</span><span class="tag red">{i:x} ${s.dis.length}</span><button class="btn sm ghost" data-act="closelink">Закрыть ссылку</button></div>
+  </aside>
+ </div></div>`;
+}
+function vCrm(){
+ const list=S.crmMine?C.filter(c=>c.ag===0):C;
+ return `<div class="page wide" style="max-width:1500px">
+ <div class="row between wrap"><div><h1>Клиенты</h1><p class="sub">Реакции на подборки, запросы «Подобрать ещё» и показы попадают сюда автоматически.</p></div>
+ <div class="row"><div class="seg"><button class="${!S.crmMine?'on':''}" data-crm="all">Вся команда</button><button class="${S.crmMine?'on':''}" data-crm="mine">Мои</button></div><button class="btn dark" data-act="newclient">{i:plus} Клиент</button></div></div>
+ <div class="kanban">${STAGES.map((st,i)=>{const cs=list.filter(c=>c.st===i);return `<div class="col"><h4><span class="tag ${STAGE_C[i]}">${st}</span><span class="light">${cs.length}</span></h4>${cs.map(c=>`<div class="kcard" data-client="${c.id}"><div class="row between"><b>${c.n}</b><span class="tag gray">${c.lang}</span></div><div class="small muted" style="margin:2px 0 6px">${c.crit}</div><div class="row wrap" style="gap:4px">${c.likes?`<span class="tag green">{i:heart} ${c.likes}</span>`:''}${c.dis?`<span class="tag red">{i:x} ${c.dis}</span>`:''}${c.more?'<span class="tag orange">{i:refresh} просит ещё</span>':''}</div><div class="row between small light" style="margin-top:6px"><span>${AGENTS[c.ag].i} · ${AGENTS[c.ag].n.split(' ')[0]}</span><span>${c.upd}</span></div></div>`).join('')}</div>`}).join('')}</div>
+ </div>`;
+}
+function vCalendar(){
+ const days=[30,1,2,3,4,5,6],names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+ const stC={plan:['blue','запланирован'],done:['green','проведён'],moved:['yellow','перенесён'],cancel:['red','отменён']};
+ const dayIdx=d=>d===30?0:d;
+ const hours=[9,10,11,12,13,14,15,16,17,18];
+ const week=`<div class="week only-d"><div class="hd"></div>${days.map((d,i)=>`<div class="hd ${d===4?'today':''}">${names[i]} ${d}</div>`).join('')}
+ ${hours.map(h=>`<div class="tm">${h}:00</div>${days.map(d=>{const e=SH.find(s=>s.h===h&&s.day===d);return `<div class="cell">${e?`<div class="ev tag ${stC[e.st][0]}" style="display:block;line-height:1.3" data-show="${e.id}"><b>${C.find(c=>c.id===e.c).n}</b><br>${e.obj.map(i=>byId(i).cx).join(', ')}</div>`:''}</div>`}).join('')}`).join('')}</div>`;
+ const list=`<div class="card ${S.calView==='week'?'only-m':''}" style="overflow:auto"><table class="tbl resp"><thead><tr><th>Когда</th><th>Клиент</th><th>Объекты</th><th>Агент</th><th>Статус</th></tr></thead><tbody>${[...SH].sort((a,b)=>(a.day===30?0:a.day)-(b.day===30?0:b.day)||a.h-b.h).map(s=>`<tr class="click" data-show="${s.id}"><td><b>${s.day===4?'Сегодня':s.day+' дек'}</b>, ${s.h}:00</td><td>${C.find(c=>c.id===s.c).n}</td><td class="muted">${s.obj.map(i=>byId(i).cx).join(', ')}</td><td>${AGENTS[s.ag].n}</td><td><span class="tag ${stC[s.st][0]}">${stC[s.st][1]}</span></td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="page wide" style="max-width:1400px">
+ <div class="row between wrap"><div><h1>Показы</h1><p class="sub">30 ноября – 6 декабря · ${SH.length} показов. Когда клиент выбирает дату на своей странице, показ создаётся здесь сам.</p></div>
+ <div class="row"><div class="seg only-d">${[['week','Неделя'],['list','Список']].map(([k,l])=>`<button class="${S.calView===k?'on':''}" data-cal="${k}">${l}</button>`).join('')}</div><select class="in" style="width:auto"><option>Все агенты</option>${AGENTS.map(a=>`<option>${a.n}</option>`).join('')}</select></div></div>
+ <div class="row wrap" style="gap:6px;margin-bottom:12px">${Object.values(stC).map(([c,l])=>`<span class="tag ${c}">${l}</span>`).join('')}</div>
+ ${S.calView==='week'?week+list:list}
+ </div>`;
+}
+function vRequests(){
+ const r=REQ.filter(x=>x.kind===S.reqTab);
+ return `<div class="page">
+ <h1>Запросы</h1><p class="sub">Сообщения «куплю / сниму» из Telegram и WhatsApp. ИИ выделяет критерии и сразу ищет подходящие объекты в базе.</p>
+ <div class="callout yellow" style="margin-bottom:16px"><span>{i:flask}</span><div class="small">Модуль этапа 2. Работает на той же цепочке сбора, что и объекты: классификатор отделяет запросы клиентов от объявлений.</div></div>
+ <div class="tabs"><button class="${S.reqTab==='buy'?'on':''}" data-req="buy">Покупка · ${REQ.filter(x=>x.kind==='buy').length}</button><button class="${S.reqTab==='rent'?'on':''}" data-req="rent">Аренда · ${REQ.filter(x=>x.kind==='rent').length}</button></div>
+ <div class="grid">${r.map(x=>`<div class="card pad"><div class="row between wrap"><div class="row">${sd(x.src)}<span class="small muted">${x.where} · ${x.t}</span></div><span class="tag ${x.m?'green':'gray'}">${x.m?`{i:grid} ${x.m} подходящих объекта`:'нет совпадений'}</span></div>
+  <p style="margin:10px 0;font-size:15px">«${esc(x.txt)}»</p>
+  <div class="row wrap" style="gap:4px;margin-bottom:10px"><span class="small muted">ИИ понял:</span>${x.crit.map(c=>`<span class="tag blue">${c}</span>`).join('')}</div>
+  <div class="row wrap between"><span class="small">{i:phone} ${x.ct}</span><div class="row"><button class="btn sm" data-act="reqhide">Скрыть</button><button class="btn sm" data-act="reqdup">Дубль</button><button class="btn sm dark" data-reqwork="${x.id}">Взять в работу → CRM</button></div></div></div>`).join('')}</div>
+ </div>`;
+}
+function vComplexes(){
+ if(S.complex){const list=P.filter(p=>p.cx===S.complex),o=list[0];
+  return `<div class="page"><button class="btn sm ghost" data-act="cxback">← Все комплексы</button>
+  <div class="bigcover" style="background:${bg(o)};margin-top:12px"><span class="em"></span><span class="tag" style="background:#fff">{i:pin} ${o.d} · {i:waves} ${o.sea} м до моря</span></div>
+  <h1>${S.complex}</h1><p class="sub">${o.d}, Алания · год сдачи ${o.year} · ${list.length} объект(а) в базе</p>
+  <div class="two"><div class="card pad"><h3>О комплексе</h3><table class="prop-tbl"><tr><td>Инфраструктура</td><td>Бассейн, фитнес, сауна, охрана 24/7, парковка</td></tr><tr><td>Этажность</td><td>${o.fl[1]} эт.</td></tr><tr><td>Айдат</td><td>${o.aidat?'€'+o.aidat+'/мес':'—'}</td></tr><tr><td>Написания в источниках</td><td class="small">${S.complex} · ${S.complex.toUpperCase()} · ${S.complex.split(' ')[0]} sitesi</td></tr></table></div>
+  <div class="card pad"><h3>Цены в комплексе</h3><div class="price">от ${money(Math.min(...list.map(minEUR)))}</div><p class="small muted">Продажа: ${list.filter(p=>!p.rent).length} · Аренда: ${list.filter(p=>p.rent).length}</p></div></div>
+  <h2 style="margin-top:24px">Объекты комплекса</h2><div class="cards">${list.map(p=>pcard(p)).join('')}</div></div>`;}
+ const cx=[...new Set(P.map(p=>p.cx))].sort();
+ return `<div class="page"><h1>Комплексы</h1><p class="sub">Все комплексы из базы по алфавиту. Справочник помогает склеивать разные написания названий при разборе.</p>
+ <div class="card" style="overflow:auto"><table class="tbl resp"><thead><tr><th>Комплекс</th><th>Район</th><th>До моря</th><th>Продажа</th><th>Аренда</th><th>Мин. цена</th></tr></thead><tbody>
+ ${cx.map(n=>{const l=P.filter(p=>p.cx===n);return `<tr class="click" data-cx="${esc(n)}"><td><b>${n}</b></td><td>${l[0].d}</td><td>${l[0].sea} м</td><td>${l.filter(p=>!p.rent).length}</td><td>${l.filter(p=>p.rent).length}</td><td>${money(Math.min(...l.map(minEUR)))}</td></tr>`}).join('')}
+ </tbody></table></div></div>`;
+}
+function aiAnswer(q){
+ const ql=q.toLowerCase();
+ const rooms=(ql.match(/([1-5])\s*\+\s*([01])/)||[])[0];
+ const dist=DISTRICTS.find(d=>ql.includes(d.toLowerCase().slice(0,5)));
+ const budM=ql.match(/(\d[\d\s]{2,})\s*(€|eur|евро|k|к|тыс)?/);let bud=null;
+ if(budM){bud=+budM[1].replace(/\s/g,'');if(/k|к|тыс/.test(budM[2]||'')||bud<5000)bud*=1000}
+ const sea=/мор|sea|deniz/.test(ql);
+ let r=P.filter(p=>!p.rent&&(!rooms||p.rooms===rooms.replace(/\s/g,''))&&(!dist||p.d===dist)&&(!bud||minEUR(p)<=bud)&&(!sea||p.view.includes('Море')));
+ const parts=[rooms&&`планировка ${rooms}`,dist&&`район ${dist}`,bud&&`до ${money(bud)}`,sea&&'вид на море'].filter(Boolean);
+ if(!r.length){r=P.filter(p=>!p.rent&&(!rooms||p.rooms===rooms.replace(/\s/g,''))).slice(0,3);return {txt:`Точных совпадений (${parts.join(', ')||'по запросу'}) нет. Ближайшие варианты:`,r}}
+ return {txt:`Понял запрос: ${parts.join(', ')||'любые объекты'}. Нашёл ${r.length}. Дешевле всего — ${r.sort((a,b)=>minEUR(a)-minEUR(b))[0].cx} за ${money(minEUR(r[0]))} (минимальная цена среди источников).`,r:r.slice(0,4)};
+}
+function vAI(){
+ return `<div class="page"><div class="chat">
+ <div><h1>ИИ-поиск по базе</h1><p class="sub">Опишите запрос клиента своими словами — ИИ найдёт объекты и предложит добавить их в подборку. Этап 2.</p></div>
+ ${S.chat.length?'':`<div class="chips">${['2+1 в Махмутларе до 160 000 € с видом на море','1+1 в Оба до 120к','вилла 4+1 под гражданство'].map(s=>`<button class="chip" data-ask="${s}">${s}</button>`).join('')}</div>`}
+ ${S.chat.map(m=>m.me?`<div class="msg me">${esc(m.me)}</div>`:`<div class="msg ai"><div class="row" style="margin-bottom:6px"><span>{i:spark}</span><b>Ответ</b></div>${m.txt}<div class="cards" style="margin-top:10px">${m.r.map(p=>pcard(p)).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-aisel="${m.r.map(p=>p.id).join(',')}">{i:folder} Всё в подборку</button><button class="btn sm" data-act="newclient">{i:user} Сохранить как клиента</button></div></div>`).join('')}
+ <form class="composer" data-form="ai"><input name="q" placeholder="Например: 2+1 в Кестеле до 190 000 € рядом с морем" autocomplete="off"><button class="btn sm ghost" type="button" title="Голосом">{i:mic}</button><button class="btn dark sm">Найти</button></form>
+ </div></div>`;
+}
+function vSources(){
+ const pipe=[['Сообщений и файлов','3 532'],['Классифицировано','3 532'],['Объявлений','521'],['Запросов клиентов','21'],['Поля извлечены','498'],['Дубли склеены','231'],['Новых объектов','65']];
+ return `<div class="page">
+ <div class="row between wrap"><div><h1>Источники</h1><p class="sub">Откуда приходят объекты и как превращаются в одну карточку. Новый источник — это только новый сборщик, обработка общая.</p></div><button class="btn dark" data-act="addsrc">{i:plus} Подключить источник</button></div>
+ <h2>Обработка за 24 часа</h2>
+ <div class="pipe" style="margin-bottom:24px">${pipe.map(([l,v],i)=>`<div class="st"><span class="light small">${i+1}</span><b>${v}</b>${l}</div>`).join('')}</div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">${SOURCES.map(s=>`<div class="card pad"><div class="row between"><div class="row">${sd(s.k)}<b>${s.name}</b></div><span class="tag ${s.st==='ok'?'green':'gray'}">${s.st==='ok'?'● работает':'○ ждёт решения'}</span></div>
+  <p class="small muted" style="margin:8px 0">${s.how}</p>
+  <div class="row" style="gap:16px;margin:10px 0">${s.stat.map(([l,v])=>`<div><div style="font-weight:600">${v}</div><div class="small light">${l}</div></div>`).join('')}</div>
+  ${s.note?`<div class="callout ${s.st==='ok'?'yellow':'red'}" style="padding:8px 10px"><span>{i:alert}</span><span class="small">${s.note}</span></div>`:''}
+  <div class="row between small muted" style="margin-top:10px"><span>⏱ ${s.every}</span><button class="btn sm">Настроить</button></div></div>`).join('')}
+  <div class="card pad" style="border-style:dashed"><div class="row"><span class="sd" style="background:#e3e2e0">f</span><b>Facebook-группы</b><span class="tag gray">под вопросом</span></div><p class="small muted">Официального API для групп нет. Пересылка или ручной импорт.</p></div>
+ </div></div>`;
+}
+function vAdmin(){
+ const tabs=[['check','{i:alert} Проверка'],['dups','{i:link} Дубли'],['users','{i:users} Пользователи'],['dict','{i:book} Справочники'],['conf','{i:sliders} Настройки'],['log','{i:list} Журнал']];
+ let body='';
+ if(S.adminTab==='check')body=`<p class="muted small">Объекты, где ИИ не уверен в полях или нет обновлений. Исправьте поле или подтвердите.</p>${P.filter(p=>p.status!=='ok').map(p=>`<div class="card pad" style="margin-bottom:10px"><div class="row between wrap"><div class="row" style="cursor:pointer" data-obj="${p.id}"><div style="width:38px;height:38px;border-radius:6px;background:${bg(p)};display:grid;place-items:center"></div><div><b>${p.cx}</b> <span class="light small">${p.id}</span><div class="small muted">${p.warn}</div></div></div>${stTag(p.status)}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px"><div><label class="fl">Площадь, м² ${p.id==='AL-1118'?'<span class="tag yellow">62%</span>':'<span class="tag green">97%</span>'}</label><input class="in" value="${p.m2[0]}"></div><div><label class="fl">Район <span class="tag green">99%</span></label><input class="in" value="${p.d}"></div><div><label class="fl">Цена <span class="tag ${p.warn&&p.warn.includes('Цены')?'yellow':'green'}">${p.warn&&p.warn.includes('Цены')?'71%':'95%'}</span></label><input class="in" value="${minEUR(p)}"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn sm dark" data-approve="${p.id}">{i:check} Проверено</button><button class="btn sm" data-archive="${p.id}">В архив</button><span class="small muted">Исходный текст сохранён — можно разобрать заново</span></div></div>`).join('')||'<p class="muted">Очередь пуста </p>'}`;
+ if(S.adminTab==='dups')body=`<p class="muted small">Пары с похожестью 80–90%: решение за человеком. Выше 90% склеиваются автоматически.</p>${[['AL-1024','Azura Park, 2+1, 115 м², 7 эт. (WhatsApp)','86%'],['AL-1140','Kestel Beach, 2+1, 110 м², 3 эт. (Telegram)','82%'],['AL-1031','Oba Garden, 1+1, 60 м², 2 эт. (Google Диск)','89%']].map(([id,other,sim])=>{const p=byId(id);return `<div class="card pad" style="margin-bottom:10px"><div class="two" style="gap:10px"><div><span class="small light">В базе</span><div><b>${p.cx}</b>, ${p.rooms}, ${p.m2[0]} м², ${p.fl[0]} эт.</div></div><div><span class="small light">Новая карточка</span><div>${other}</div></div></div><div class="row between wrap" style="margin-top:8px"><span class="tag yellow">сходство ${sim}</span><div class="row"><button class="btn sm dark" data-act="merge">Склеить</button><button class="btn sm" data-act="split">Это разные</button></div></div></div>`}).join('')}`;
+ if(S.adminTab==='users')body=`<div class="card" style="overflow:auto"><table class="tbl resp"><thead><tr><th>Сотрудник</th><th>Роль</th><th>Клиентов</th><th>Показов на неделе</th><th></th></tr></thead><tbody>${AGENTS.map((a,i)=>`<tr><td><div class="row"><span class="ava" style="width:26px;height:26px;font-size:10px">${a.i}</span>${a.n}</div></td><td><select class="in" style="width:auto"><option ${a.role==='Администратор'?'selected':''}>Администратор</option><option ${a.role==='Агент'?'selected':''}>Агент</option></select></td><td>${C.filter(c=>c.ag===i).length}</td><td>${SH.filter(s=>s.ag===i).length}</td><td><button class="btn sm ghost">Заблокировать</button></td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:12px"><button class="btn dark" data-act="invite">{i:mail} Пригласить агента</button><span class="small muted">Регистрации нет: доступ только по приглашению</span></div>
+  <div class="callout" style="margin-top:12px"><span>{i:lock}</span><div class="small"><b>Права:</b> каталог общий; агент видит своих клиентов и показы; администратор видит всё, управляет источниками и настройками.</div></div>`;
+ if(S.adminTab==='dict')body=`<div class="card" style="overflow:auto"><table class="tbl resp"><thead><tr><th>Район</th><th>Написания в источниках</th><th>Объектов</th></tr></thead><tbody>${[['Махмутлар','Mahmutlar · Махмутлар · Mahmutlar Mah.'],['Оба','Oba · Оба · Obaköy'],['Кестель','Kestel · Кестель'],['Каргыджак','Kargıcak · Kargicak · Каргиджак'],['Джикджилли','Cikcilli · Çıkçıllı · Джикджилли'],['Центр','Güllerpınarı · Saray · Центр · Center']].map(([d,a])=>`<tr><td><b>${d}</b></td><td class="small muted">${a}</td><td>${P.filter(p=>p.d===d).length}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:20px">Курсы валют</h3><div class="row wrap" style="gap:10px">${['USD','TRY','RUB'].map(c=>`<div class="card pad" style="padding:10px 14px">1 € = <b>${RATES[c]}</b> ${SYM[c]} <span class="tag gray">авто</span></div>`).join('')}<button class="btn sm">Задать вручную</button></div>`;
+ if(S.adminTab==='conf')body=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="card pad"><label class="fl">Наценка по умолчанию</label><div class="chips">${['0%','5%','7%','10%'].map((v,i)=>`<button class="chip ${i===1?'on':''}">${v}</button>`).join('')}</div></div><div class="card pad"><label class="fl">Округление цены клиента</label><select class="in"><option>Вверх до €500</option><option>Вверх до €1 000</option><option>Без округления</option></select></div><div class="card pad"><label class="fl">Срок жизни ссылки</label><select class="in"><option>30 дней</option><option>14 дней</option><option>Без срока</option></select></div><div class="card pad"><label class="fl">«Неактуально», если нет обновлений</label><select class="in"><option>21 день</option><option>30 дней</option></select></div><div class="card pad"><label class="fl">Автосклейка дублей, сходство от</label><select class="in"><option>90%</option><option>85%</option></select></div><div class="card pad"><label class="fl">Каналы уведомлений</label><div class="chips"><button class="chip on">В кабинете</button><button class="chip on">Telegram-бот</button><button class="chip">E-mail</button></div></div></div>`;
+ if(S.adminTab==='log')body=`<div class="card pad">${[['10:42','Сборщик Telegram','получено 38 сообщений, 6 объектов'],['10:40','Ольга Дёмина','отметила «Проверено»: Oba Garden Life'],['10:31','Система','склеено 4 дубля автоматически'],['10:15','Сборщик Google Диска','синхронизировано 6 папок'],['09:58','Владислав Жмуров','изменил наценку по умолчанию: 5%'],['09:40','Сборщик WhatsApp','переподключение шлюза, ок']].map(([w,a,x])=>`<div class="list-item"><span class="small light" style="width:44px">${w}</span><b style="min-width:170px">${a}</b><span class="muted">${x}</span></div>`).join('')}</div>`;
+ return `<div class="page"><h1>Админка</h1><p class="sub">Проверка объектов, дубли, пользователи, справочники и настройки. Доступно администратору.</p>
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.adminTab===k?'on':''}" data-adm="${k}">${l}${k==='check'?' · '+P.filter(p=>p.status!=='ok').length:''}</button>`).join('')}</div>${body}</div>`;
+}
+function vSettings(){
+ return `<div class="page" style="max-width:760px"><h1>Профиль</h1><p class="sub">Эти данные видит клиент на странице подборки и в PDF.</p>
+ <div class="card pad"><div class="row" style="gap:14px;margin-bottom:14px"><div class="ava" style="width:56px;height:56px;font-size:18px">ВЖ</div><button class="btn sm">Загрузить фото</button></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">${[['Имя','Владислав Жмуров'],['Телефон','+90 5•• ••• 12 34'],['WhatsApp','совпадает с телефоном'],['Telegram','@vlad_estr'],['Языки общения','RU · EN · TR'],['Агентство','ESTR Realty']].map(([l,v])=>`<div><label class="fl">${l}</label><input class="in" value="${v}"></div>`).join('')}</div></div>
+ <div class="card pad" style="margin-top:16px"><h3>Мои настройки</h3><table class="prop-tbl"><tr><td>Наценка по умолчанию</td><td>5%</td></tr><tr><td>Валюта по умолчанию</td><td>€ EUR</td></tr><tr><td>Язык интерфейса</td><td>${S.ui.toUpperCase()} — переключатель в шапке</td></tr><tr><td>Уведомления</td><td>В кабинете · Telegram-бот</td></tr><tr><td>Пароль</td><td><button class="btn sm">Сменить</button></td></tr></table></div></div>`;
+}
+function vMore(){
+ const items=[['calendar','{i:cal}','Показы и календарь'],['requests','{i:inbox}','Запросы клиентов из чатов'],['complexes','{i:building}','Комплексы'],['ai','{i:spark}','ИИ-поиск по базе'],['sources','{i:plug}','Источники данных'],['admin','{i:sliders}','Админка'],['settings','{i:user}','Профиль'],['client','{i:eye}','Страница клиента']];
+ return `<div class="page"><h1>${t('more')}</h1><div class="card" style="margin-top:12px">${items.map(([k,ic,l])=>`<a href="#${k}" class="list-item" style="text-decoration:none;padding:12px"><span class="ic">${ic}</span><span style="flex:1">${l}</span><span class="light">›</span></a>`).join('')}</div></div>`;
+}
+/* ============ OBJECT DRAWER ============ */
+let sumLang='RU';
+function objDrawer(id){
+ const o=byId(id),m=minSrc(o),me=minEUR(o);
+ const rows=[...o.src].sort((a,b)=>eur(a.p,a.c)-eur(b.p,b.c));
+ const spread=Math.round((eur(rows[rows.length-1].p,rows[rows.length-1].c)/me-1)*100);
+ return `<div class="ov" data-close="1"><div class="drawer">
+ <div class="dhead"><span class="tag gray">${o.id}</span>${o.checked?`<span class="tag green">{i:check} Проверено ${o.checked}</span>`:stTag(o.status)}<div style="flex:1"></div><button class="btn sm" data-pdf="${o.id}">{i:file} PDF</button><button class="btn sm dark" data-addone="${o.id}">{i:folder} В подборку</button><button class="icon-btn" data-close="1">{i:x}</button></div>
+ <div class="dbody">
+  <div class="bigcover" style="background:${bg(o)}"><span class="em"></span><div class="row" style="gap:4px">${o.badges.map(b=>`<span class="tag" style="background:#fff">${b}</span>`).join('')}<span class="tag" style="background:#fff">{i:camera} 18 фото · {i:video} 1 видео</span></div></div>
+  <div class="thumbs">${[0,1,2,3,4].map(i=>`<div style="background:${bg(o,i+1,300)}"></div>`).join('')}</div>
+  <div class="row between wrap" style="align-items:flex-end"><div><h1 style="font-size:26px">${o.cx}</h1><div class="muted">${o.type} ${o.rooms} · ${o.d}, Алания · ${o.deal}</div></div>
+   <div style="text-align:right"><div class="price" style="font-size:26px">${money(me)}${priceSuffix(o)}</div><div class="small muted">минимальная из ${o.src.length} ${o.src.length>1?'источников':'источника'}${o.src.length>1?` · разброс ${spread}%`:''}</div></div></div>
+  ${o.warn?`<div class="callout yellow" style="margin-top:14px"><span>{i:alert}</span><div>${o.warn}</div></div>`:''}
+  <div class="two" style="margin-top:18px">
+   <table class="prop-tbl">${[['Планировка',o.rooms],['Площадь брутто / нетто',o.m2[0]+' / '+o.m2[1]+' м²'],['Этаж',o.fl[0]+' из '+o.fl[1]],['Год постройки',o.year],['Санузлы',o.bath],['До моря',o.sea+' м · '+Math.round(o.sea/80)+' мин пешком']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+   <table class="prop-tbl">${[['Вид',o.view.map(v=>`<span class="tag blue">${v}</span>`).join(' ')],['Айдат',o.aidat?'€'+o.aidat+'/мес':'—'],['Мебель и техника',o.furn?'есть':'нет'],['ВНЖ / гражданство',o.vnj?'<span class="tag green">подходит</span>':'<span class="tag gray">нет</span>'],['Комплекс',`<a href="#complexes" data-cx="${esc(o.cx)}">${o.cx}</a>`],['Статус',stTag(o.status)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+  </div>
+  <h2 style="margin-top:24px">{i:link} Источники и цены <span class="tag gray">${o.src.length} → 1 карточка</span> <span class="tag purple">видите только вы</span></h2>
+  <div class="card" style="overflow:auto"><table class="tbl resp"><thead><tr><th>Источник</th><th>Цена в источнике</th><th>В ${S.cur}</th><th>К мин.</th><th>Обновлено</th></tr></thead><tbody>
+  ${rows.map(s=>{const d=Math.round((eur(s.p,s.c)/me-1)*100);return `<tr><td><div class="row">${sd(s.k)}<div><div>${SRC[s.k].n}</div><div class="small light">${s.ref}</div></div></div></td><td>${moneyRaw(s.p,s.c)}</td><td><b>${money(eur(s.p,s.c))}</b></td><td>${d===0?'<span class="tag green">мин.</span>':`<span class="muted">+${d}%</span>`}</td><td class="muted">${s.d}</td></tr>`}).join('')}
+  </tbody></table></div>
+  ${o.dup?`<p class="small muted">Склеено по: ${o.dup}. Курс пересчёта — в админке.</p>`:''}
+  <h2 style="margin-top:24px">{i:spark} ИИ-саммари для клиента</h2>
+  <div class="seg" style="margin-bottom:10px">${['RU','EN','TR'].map(l=>`<button class="${sumLang===l?'on':''}" data-sum="${l}" data-o="${o.id}">${l}</button>`).join('')}</div>
+  <div class="card pad"><ul style="margin:0;padding-left:20px">${summary(o,sumLang.toLowerCase()).map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  <div class="row wrap" style="margin-top:20px"><button class="btn" data-approve="${o.id}">{i:check} Проверено сегодня</button><button class="btn" data-archive="${o.id}">{i:archive} В архив</button><button class="btn" data-act="fav">{i:star} В избранное</button><button class="btn" data-act="opensrc">{i:ext} Открыть источник</button><button class="btn" data-act="seller">{i:msg} Написать продавцу</button></div>
+ </div></div></div>`;
+}
+/* ============ PDF DIALOG ============ */
+const PDF={loc:false,lang:'RU',cur:'EUR'};
+function pdfDialog(id){
+ const o=byId(id),pr=ceil500(minEUR(o)*1.05);
+ const L={RU:['Подготовил','Коротко о главном','Хотите посмотреть вживую? Напишите мне.'],EN:['Prepared by','Key points','Want to see it in person? Message me.'],TR:['Hazırlayan','Öne çıkanlar','Yerinde görmek ister misiniz? Bana yazın.']}[PDF.lang];
+ return `<div class="ov center" data-close="1"><div class="dialog">
+ <div class="dhead"><b>{i:file} PDF-презентация · ${o.cx}</b><div style="flex:1"></div><button class="icon-btn" data-close="1">{i:x}</button></div>
+ <div class="dbody"><div class="two">
+  <div>
+   <label class="fl">Язык</label><div class="seg" style="margin-bottom:12px">${['RU','EN','TR'].map(l=>`<button class="${PDF.lang===l?'on':''}" data-pdflang="${l}" data-o="${id}">${l}</button>`).join('')}</div>
+   <label class="fl">Валюта</label><div class="seg" style="margin-bottom:12px">${['EUR','USD','TRY','RUB'].map(c=>`<button class="${PDF.cur===c?'on':''}" data-pdfcur="${c}" data-o="${id}">${SYM[c]}</button>`).join('')}</div>
+   <label class="fl">Цена в презентации</label><input class="in" value="${money(pr,PDF.cur)}" style="margin-bottom:12px">
+   <label class="fl">Главное фото</label><div class="thumbs" style="margin:0 0 12px">${[0,1,2,3].map(i=>`<div style="background:${bg(o,i+1,300)};${i===0?'outline:2px solid var(--ink)':''}"></div>`).join('')}</div>
+   <label class="row" style="margin-bottom:6px;cursor:pointer"><input type="checkbox" ${PDF.loc?'checked':''} data-pdfloc="${id}"> Добавить расположение на карте</label>
+   <p class="small muted" style="margin:0 0 14px">По умолчанию выключено, чтобы клиент не поехал к объекту без агента.</p>
+   <div class="callout" style="margin-bottom:14px"><span>{i:lock}</span><span class="small">В документе нет контактов и цены источника — только ваши.</span></div>
+   <div class="row wrap"><button class="btn dark" data-act="pdfdl">{i:download} Скачать PDF</button><button class="btn" data-act="copy">{i:link} Ссылка</button><button class="btn" data-act="share">{i:share} Поделиться</button></div>
+  </div>
+  <div class="pdf">
+   <div class="pg"><div style="height:45%;background:${bg(o)};border-radius:4px;display:grid;place-items:center;font-size:48px"></div><div style="margin-top:10px;font-size:16px;font-weight:700">${o.cx}</div><div class="muted">${o.rooms} · ${o.m2[0]} м² · ${o.d}</div><div style="font-size:18px;font-weight:700;margin-top:6px">${money(pr,PDF.cur)}</div><div style="margin-top:auto" class="muted">${L[0]}: Владислав Жмуров · +90 5•• ••• 12 34</div></div>
+   <div class="pg"><b style="font-size:13px">${L[1]}</b><ul style="padding-left:16px">${summary(o,PDF.lang.toLowerCase()).map(s=>`<li>${s}</li>`).join('')}</ul>${PDF.loc?`<div style="height:30%;border-radius:4px;background:repeating-linear-gradient(45deg,#eef3f6,#eef3f6 8px,#e4ecf1 8px,#e4ecf1 16px);display:grid;place-items:center;margin:8px 0">{i:pin} ${o.d}</div>`:''}<div style="margin-top:auto;font-weight:600">${L[2]}</div></div>
+  </div>
+ </div></div></div></div>`;
+}
+/* ============ CRM CLIENT DRAWER ============ */
+function clientDrawer(id){
+ const c=C.find(x=>x.id===id),sel=SELS.filter(s=>s.client===id),sh=SH.filter(s=>s.c===id);
+ return `<div class="ov" data-close="1"><div class="drawer">
+ <div class="dhead"><b>${c.n}</b><span class="tag gray">${c.lang}</span><div style="flex:1"></div><button class="icon-btn" data-close="1">{i:x}</button></div>
+ <div class="dbody">
+  <h1 style="font-size:26px">${c.n}</h1>
+  <div class="chips" style="margin:10px 0 16px">${STAGES.map((s,i)=>`<button class="chip ${c.st===i?'on':''}" data-stage="${i}" data-c="${c.id}">${s}</button>`).join('')}</div>
+  <table class="prop-tbl"><tr><td>Телефон</td><td>${c.ph}</td></tr><tr><td>Telegram</td><td>${c.tg||'—'}</td></tr><tr><td>Язык</td><td>${c.lang}</td></tr><tr><td>Агент</td><td>${AGENTS[c.ag].n}</td></tr><tr><td>Что ищет</td><td><b>${c.crit}</b> <button class="btn sm ghost">{i:plus} критерий</button></td></tr></table>
+  ${c.more?`<div class="callout yellow" style="margin-top:14px"><span>{i:refresh}</span><div>Просит подобрать ещё: «${c.more}» <a href="#catalog">→ в каталог</a></div></div>`:''}
+  <h2 style="margin-top:22px">Подборки</h2>${sel.map(s=>`<div class="list-item" data-selid="${s.id}" style="cursor:pointer"><span class="ic">{i:folder}</span><div style="flex:1">${s.title}<div class="small muted">отправлена ${s.sent} · открыта ${s.opened} раза</div></div><span class="tag green">{i:heart} ${s.likes.length}</span><span class="tag red">{i:x} ${s.dis.length}</span></div>`).join('')||'<p class="muted">Подборок ещё нет</p>'}
+  <h2 style="margin-top:22px">Показы</h2>${sh.map(s=>`<div class="list-item"><span class="ic">{i:cal}</span><div>${s.day===4?'Сегодня':s.day+' дек'}, ${s.h}:00 — ${s.obj.map(i=>byId(i).cx).join(', ')}</div></div>`).join('')||'<p class="muted">Показов нет</p>'}
+  <h2 style="margin-top:22px">Заметки</h2><textarea class="in" rows="3" placeholder="Заметка после разговора или показа…"></textarea>
+  <div class="row" style="margin-top:14px"><a class="btn dark" href="#sels" data-newselfor="${c.id}">{i:folder} Новая подборка</a><button class="btn" data-act="wa">WhatsApp</button></div>
+ </div></div></div>`;
+}
+/* ============ CLIENT PAGE ============ */
+const CL_T={
+ RU:{for:n=>`${n}, ваша подборка`,sub:n=>`${n} подобрал варианты под ваш запрос`,agent:'ваш агент',of:'из',like:'НРАВИТСЯ',nope:'НЕТ',key:'Коротко о главном',rooms:'Комнаты',area:'Площадь',floor:'Этаж',sea:'До моря',more:'Подобрать ещё',liked:'Понравилось',all:'Вы посмотрели все варианты',when:'Когда удобно посмотреть?',whensub:'Агент покажет понравившиеся объекты за одну поездку',book:'Записаться на показ',again:'Посмотреть ещё раз',booked:'Готово! Агент подтвердит показ в ближайшее время.',ask:'Вопрос по объекту',moreT:'Что подобрать ещё?',moreChips:['Дешевле','Ближе к морю','Другая планировка','Другой район','С видом на море'],moreP:'Комментарий для агента',send:'Отправить агенту',sent:'Запрос отправлен агенту',best:'Лучшая цена в подборке',none:'Пока ничего не понравилось — нажмите «Подобрать ещё»',days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб']},
+ EN:{for:n=>`Your selection, ${n}`,sub:n=>`${n} picked options for your request`,agent:'your agent',of:'of',like:'LIKE',nope:'NOPE',key:'Key points',rooms:'Rooms',area:'Area',floor:'Floor',sea:'To sea',more:'Show me more',liked:'Liked',all:'You have seen all options',when:'When is a good time to view?',whensub:'Your agent will show all liked properties in one trip',book:'Book a viewing',again:'View again',booked:'Done! Your agent will confirm the viewing shortly.',ask:'Ask about this property',moreT:'What should we look for?',moreChips:['Cheaper','Closer to the sea','Other layout','Other district','Sea view'],moreP:'Comment for the agent',send:'Send to agent',sent:'Request sent to your agent',best:'Best price in selection',none:'Nothing liked yet — tap “Show me more”',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},
+ TR:{for:n=>`${n}, seçkiniz`,sub:n=>`${n} talebiniz için seçenekler hazırladı`,agent:'danışmanınız',of:'/',like:'BEĞEN',nope:'HAYIR',key:'Öne çıkanlar',rooms:'Oda',area:'Alan',floor:'Kat',sea:'Denize',more:'Daha fazla göster',liked:'Beğenilenler',all:'Tüm seçenekleri gördünüz',when:'Ne zaman görmek istersiniz?',whensub:'Danışmanınız beğendiklerinizi tek gezide gösterir',book:'Gösterim randevusu al',again:'Tekrar bak',booked:'Tamam! Danışmanınız randevuyu kısa sürede onaylayacak.',ask:'Bu mülk hakkında soru',moreT:'Başka ne arayalım?',moreChips:['Daha ucuz','Denize daha yakın','Farklı plan','Farklı bölge','Deniz manzaralı'],moreP:'Danışmana not',send:'Danışmana gönder',sent:'Talebiniz gönderildi',best:'Seçkideki en iyi fiyat',none:'Henüz beğeni yok — “Daha fazla göster”e dokunun',days:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt']}
+};
+function vClient(){
+ const sel=SELS.find(s=>s.id===S.activeSel)||SELS[0],cl=C.find(c=>c.id===sel.client);
+ const L=S.cl.lang||sel.lang,T=CL_T[L],items=sel.items,n=items.length,st=S.cl;
+ const best=items.reduce((a,b)=>clientPrice(a)<clientPrice(b)?a:b).id;
+ const card=(it,top)=>{const o=byId(it.id);return `<div class="sw" ${top?'id="swtop"':''} style="${top?'':'transform:scale(.96) translateY(10px);opacity:.7'}">
+   <div class="cov" style="background:${bg(o)}"><span class="em"></span><div class="row wrap" style="gap:4px">${o.view.includes('Море')?`<span class="tag" style="background:#fff">{i:waves} ${L==='RU'?'Вид на море':L==='EN'?'Sea view':'Deniz manzarası'}</span>`:''}${it.id===best?`<span class="tag green">{i:star} ${T.best}</span>`:''}${o.badges.includes('Готово к заселению')?`<span class="tag" style="background:#fff">{i:key} ${L==='RU'?'Готово к заселению':L==='EN'?'Ready to move in':'Taşınmaya hazır'}</span>`:''}</div><span class="stamp like">${T.like}</span><span class="stamp nope">${T.nope}</span></div>
+   <div style="padding:12px 14px;overflow:auto;flex:1"><div class="row between"><div class="price" style="font-size:22px">${money(clientPrice(it),sel.cur)}${o.rent?'/мес':''}</div><span class="small muted">${o.d}</span></div>
+   <div style="font-weight:600;margin-top:2px">${o.cx}</div><div class="small muted">${o.type} ${o.rooms} · Alanya</div>
+   <div class="specs"><div><b>${o.rooms}</b>${T.rooms}</div><div><b>${o.m2[0]} м²</b>${T.area}</div><div><b>${o.fl[0]}/${o.fl[1]}</b>${T.floor}</div><div><b>${o.sea} м</b>${T.sea}</div></div>
+   <div class="small" style="font-weight:600;margin-bottom:4px">{i:spark} ${T.key}</div><ul style="margin:0;padding-left:18px;font-size:13.5px">${summary(o,L.toLowerCase()).map(s=>`<li>${s}</li>`).join('')}</ul></div></div>`};
+ let main;
+ if(!st.done){
+  main=`<div class="stack">${st.idx+1<n?card(items[st.idx+1],false):''}${card(items[st.idx],true)}</div>
+  <div class="acts"><button data-sw="nope" title="←" style="color:#d44c47">{i:x}</button><button class="small" data-act="askq" title="${T.ask}">{i:msg}</button><button data-sw="like" title="→" style="color:#2f8f4e;background:#2f8f4e;color:#fff;border-color:#2f8f4e">{i:heart}</button></div>`;
+ }else{
+  const liked=st.liked.map(byId);
+  const base=new Date(2026,11,5),days=[...Array(7)].map((_,i)=>new Date(base.getTime()+i*864e5));
+  main=`<div style="padding:16px 18px">
+   <h3>${T.all}</h3><p class="small muted" style="margin:0 0 10px">${T.liked}: ${liked.length}</p>
+   ${liked.map(o=>`<div class="row" style="border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px"><div style="width:52px;height:42px;border-radius:6px;background:${bg(o)};display:grid;place-items:center"></div><div style="flex:1"><b>${o.cx}</b><div class="small muted">${o.rooms} · ${o.m2[0]} м² · ${o.d}</div></div><b>${money(clientPrice(items.find(i=>i.id===o.id)),sel.cur)}</b></div>`).join('')||`<p class="muted small">${T.none}</p>`}
+   ${liked.length&&!st.booked?`<h3 style="margin-top:16px">${T.when}</h3><p class="small muted" style="margin:0 0 8px">${T.whensub}</p>
+   <div class="days">${days.map((d,i)=>`<button class="${st.day===i?'on':''}" data-day="${i}">${T.days[d.getDay()]}<b>${d.getDate()}</b></button>`).join('')}</div>
+   ${st.day!==null?`<div class="chips" style="margin-top:10px">${['10:00','12:00','15:00','17:00'].map(h=>`<button class="chip ${st.time===h?'on':''}" data-time="${h}">${h}</button>`).join('')}</div>`:''}
+   <button class="btn dark" style="width:100%;justify-content:center;margin-top:12px;padding:10px;${st.day===null||!st.time?'opacity:.45;pointer-events:none':''}" data-act="book">{i:cal} ${T.book}</button>`:''}
+   ${st.booked?`<div class="callout" style="margin-top:14px;background:var(--t-green);border-color:#c3e0c3"><span>{i:check}</span><div>${T.booked}</div></div>`:''}
+   <button class="btn" style="width:100%;justify-content:center;margin-top:8px;padding:10px" data-act="again">{i:refresh} ${T.again}</button>
+  </div>`;
+ }
+ return `<div class="cl-wrap">
+ <div class="cl-note"><h3>{i:eye} Это страница клиента</h3><p class="small muted">Открывается по ссылке без регистрации. Лайки, выбор даты и «Подобрать ещё» сразу приходят агенту: в уведомления, CRM и календарь. Цена источника и контакты продавцов здесь не показываются.</p><p class="small muted">Свайпайте карточку или жмите ← →.</p><a class="btn" href="#sels">← В кабинет агента</a>
+ <div class="hr"></div><label class="fl">Подборка для демонстрации</label><select class="in" data-act="clsel">${SELS.map(s=>`<option value="${s.id}" ${s.id===sel.id?'selected':''}>${C.find(c=>c.id===s.client).n}</option>`).join('')}</select></div>
+ <div class="phone">
+  <div class="cl-head"><div class="row"><div class="ava">ВЖ</div><div style="flex:1;line-height:1.25"><b>Владислав Жмуров</b><div class="small muted">${T.agent} · ESTR Realty</div></div><a class="round" href="#" data-act="wa" title="WhatsApp">{i:msg}</a><a class="round" href="#" data-act="tgsend" title="Telegram">{i:send}</a><a class="round" href="#" data-act="call" title="Позвонить">{i:phone}</a></div>
+   <div class="row between" style="margin-top:12px"><h2 style="margin:0;font-size:20px">${T.for(cl.n.split(' ')[0])}</h2><div class="seg">${['RU','EN','TR'].map(l=>`<button class="${L===l?'on':''}" data-cllang="${l}">${l}</button>`).join('')}</div></div>
+   <div class="small muted">${T.sub(ME.first)}</div>
+   <div class="prog">${items.map((_,i)=>`<i class="${i<(st.done?n:st.idx)?'on':''}"></i>`).join('')}</div>
+   <div class="row between small muted"><span>{i:heart} ${T.liked}: ${st.liked.length}</span><span>${Math.min(st.idx+1,n)} ${T.of} ${n}</span></div>
+  </div>
+  <div style="flex:1">${main}</div>
+  <div style="padding:10px 16px 16px"><button class="btn" style="width:100%;justify-content:center;padding:10px;border-style:dashed" data-act="more">{i:refresh} ${T.more}</button></div>
+ </div>
+ ${st.more?`<div class="sheet" data-close="1"><div><h3>${T.moreT}</h3><div class="chips" style="margin:10px 0">${T.moreChips.map(c=>`<button class="chip" data-mchip>${c}</button>`).join('')}</div><textarea class="in" rows="3" placeholder="${T.moreP}"></textarea><button class="btn dark" style="width:100%;justify-content:center;margin-top:10px;padding:10px" data-act="moresend">${T.send}</button></div></div>`:''}
+ </div>`;
+}
+function swipe(dir){
+ const sel=SELS.find(s=>s.id===S.activeSel)||SELS[0],st=S.cl,it=sel.items[st.idx];if(!it||st.done)return;
+ const cl=C.find(c=>c.id===sel.client),o=byId(it.id);
+ if(dir==='like'){st.liked.push(it.id);if(!sel.likes.includes(it.id))sel.likes.push(it.id);FEED.unshift({ic:'{i:heart}',t:`<b>${cl.n}</b> отметила «Нравится»: ${o.cx}, ${o.rooms}`,w:'сейчас',c:cl.id});cl.likes++;if(cl.st<2)cl.st=2}
+ else{st.dis.push(it.id);if(!sel.dis.includes(it.id))sel.dis.push(it.id);cl.dis++}
+ st.idx++;if(st.idx>=sel.items.length){st.done=true;st.idx=sel.items.length-1}
+ render();
+}
+/* ============ RENDER ============ */
+let modal=null;
+function render(){
+ const r=S.route.split('/')[0];
+ if(r==='client'){$('#root').innerHTML=icz(vClient()+(modal||''));bindSwipe();return}
+ const V={today:[vToday,'today'],catalog:[vCatalog,'catalog'],sels:[vSels,'sels'],crm:[vCrm,'crm'],calendar:[vCalendar,'calendar'],requests:[vRequests,'requests'],complexes:[vComplexes,'complexes'],ai:[vAI,'ai'],sources:[vSources,'sources'],admin:[vAdmin,'admin'],settings:[vSettings,'settings'],more:[vMore,'more']}[r]||[vToday,'today'];
+ $('#root').innerHTML=icz(shell(V[0](),`ESTR / <b>${t(V[1])}</b>`)+(modal||''));
+ const tg=$('#tgrid'),sg=$('#selgrid');if(innerWidth<900){if(tg)tg.style.gridTemplateColumns='1fr';if(sg)sg.style.gridTemplateColumns='1fr'}
+}
+function openModal(h){modal=h;render()}
+function closeModal(){modal=null;render()}
+function bindSwipe(){
+ const el=$('#swtop');if(!el)return;let x0=null,dx=0;
+ const like=el.querySelector('.like'),nope=el.querySelector('.nope');
+ el.addEventListener('pointerdown',e=>{x0=e.clientX;el.setPointerCapture(e.pointerId);el.style.transition='none'});
+ el.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;like.style.opacity=Math.max(0,dx/90);nope.style.opacity=Math.max(0,-dx/90)});
+ el.addEventListener('pointerup',()=>{if(x0===null)return;x0=null;el.style.transition='transform .25s';
+  if(Math.abs(dx)>90){el.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/10}deg)`;const d=dx>0?'like':'nope';dx=0;setTimeout(()=>swipe(d),200)}
+  else{el.style.transform='';like.style.opacity=0;nope.style.opacity=0;dx=0}});
+}
+/* ============ EVENTS ============ */
+document.addEventListener('click',e=>{
+ const g=(a)=>e.target.closest(`[${a}]`);let el;
+ if((el=g('data-close'))&&e.target===el){if(S.cl.more){S.cl.more=false}modal=null;render();return}
+ if((el=g('data-cur'))){S.cur=el.dataset.cur;render();return}
+ if((el=g('data-ui'))){S.ui=el.dataset.ui;render();return}
+ if((el=g('data-pick'))){e.stopPropagation();const id=el.dataset.pick;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);render();return}
+ if((el=g('data-pdf'))){openModal(pdfDialog(el.dataset.pdf));return}
+ if((el=g('data-pdflang'))){PDF.lang=el.dataset.pdflang;openModal(pdfDialog(el.dataset.o));return}
+ if((el=g('data-pdfcur'))){PDF.cur=el.dataset.pdfcur;openModal(pdfDialog(el.dataset.o));return}
+ if((el=g('data-sum'))){sumLang=el.dataset.sum;openModal(objDrawer(el.dataset.o));return}
+ if((el=g('data-addone'))){const s=SELS.find(x=>x.id===S.activeSel);if(!s.items.some(i=>i.id===el.dataset.addone))s.items.push({id:el.dataset.addone,m:5});modal=null;toast('Добавлено в подборку · наценка 5%');go('sels');return}
+ if((el=g('data-approve'))){const p=byId(el.dataset.approve);p.status='ok';p.checked='04.12';p.warn=null;modal=null;toast('Отмечено: проверено вручную, 04.12');render();return}
+ if((el=g('data-archive'))){P=P.filter(p=>p.id!==el.dataset.archive);modal=null;toast('Объект перенесён в архив');render();return}
+ if((el=g('data-cx'))){e.preventDefault();S.complex=el.dataset.cx;modal=null;if(S.route!=='complexes')go('complexes');else render();return}
+ if((el=g('data-obj'))){sumLang='RU';openModal(objDrawer(el.dataset.obj));return}
+ if((el=g('data-client'))){openModal(clientDrawer(+el.dataset.client));return}
+ if((el=g('data-stage'))){const c=C.find(x=>x.id===+el.dataset.c);c.st=+el.dataset.stage;c.upd='сейчас';openModal(clientDrawer(c.id));toast('Статус: '+STAGES[c.st]);return}
+ if((el=g('data-selid'))){S.activeSel=+el.dataset.selid;modal=null;if(S.route!=='sels')go('sels');else render();return}
+ if((el=g('data-newselfor'))){const id=+el.dataset.newselfor;const ns={id:SELS.length+1,client:id,title:'Новая подборка',lang:C.find(c=>c.id===id).lang,cur:'EUR',items:[],opened:0,sent:'—',likes:[],dis:[]};SELS.unshift(ns);S.activeSel=ns.id;modal=null;return}
+ if((el=g('data-feed'))&&el.dataset.feed){openModal(clientDrawer(+el.dataset.feed));S.pop=false;return}
+ if((el=g('data-go'))&&el.dataset.go){go(el.dataset.go);return}
+ if((el=g('data-fset'))){const set=S.f[el.dataset.fset],v=el.dataset.v;set.has(v)?set.delete(v):set.add(v);render();return}
+ if((el=g('data-deal'))){S.f.deal=el.dataset.deal;render();return}
+ if((el=g('data-vmode'))){S.vmode=el.dataset.vmode;render();return}
+ if((el=g('data-mk'))){const s=SELS.find(x=>x.id===S.activeSel),it=s.items[+el.dataset.mk],v=el.dataset.v;if(v==='c'){it.cp=clientPrice(it);it.m='c'}else it.m=+v;render();return}
+ if((el=g('data-rm'))){SELS.find(x=>x.id===S.activeSel).items.splice(+el.dataset.rm,1);render();return}
+ if((el=g('data-sellang'))){SELS.find(x=>x.id===S.activeSel).lang=el.dataset.sellang;S.cl.lang=null;render();return}
+ if((el=g('data-selcur'))){SELS.find(x=>x.id===S.activeSel).cur=el.dataset.selcur;render();return}
+ if((el=g('data-crm'))){S.crmMine=el.dataset.crm==='mine';render();return}
+ if((el=g('data-cal'))){S.calView=el.dataset.cal;render();return}
+ if((el=g('data-show'))){const s=SH.find(x=>x.id===+el.dataset.show);openModal(clientDrawer(s.c));return}
+ if((el=g('data-req'))){S.reqTab=el.dataset.req;render();return}
+ if((el=g('data-reqwork'))){const r=REQ.find(x=>x.id===+el.dataset.reqwork);C.unshift({id:100+r.id,n:'Клиент из '+SRC[r.src].n+' · '+r.ct,lang:'RU',ph:r.ct,st:0,ag:0,crit:r.crit.join(', '),likes:0,dis:0,upd:'сейчас'});REQ=REQ.filter(x=>x!==r);toast('Создан лид в CRM: «Новый лид»');render();return}
+ if((el=g('data-adm'))){S.adminTab=el.dataset.adm;render();return}
+ if((el=g('data-ask'))){askAI(el.dataset.ask);return}
+ if((el=g('data-aisel'))){const s=SELS.find(x=>x.id===S.activeSel);el.dataset.aisel.split(',').forEach(id=>{if(!s.items.some(i=>i.id===id))s.items.push({id,m:5})});toast('Добавлено в подборку');go('sels');return}
+ if((el=g('data-sw'))){swipe(el.dataset.sw);return}
+ if((el=g('data-day'))){S.cl.day=+el.dataset.day;render();return}
+ if((el=g('data-time'))){S.cl.time=el.dataset.time;render();return}
+ if((el=g('data-cllang'))){S.cl.lang=el.dataset.cllang;render();return}
+ if((el=g('data-mchip'))){el.classList.toggle('on');return}
+ if((el=g('data-pdfloc'))){PDF.loc=el.checked;openModal(pdfDialog(el.dataset.pdfloc));return}
+ if((el=g('data-act'))){
+  const a=el.dataset.act;
+  if(['wa','tgsend','call','copy','share','pdfdl','opensrc','seller','fav','favs','reqhide','reqdup','merge','split','invite','addsrc','closelink','newclient','addobj','addlink','askq','newsel'].includes(a)){e.preventDefault();
+   const M={wa:'Откроется WhatsApp с готовым текстом и ссылкой',tgsend:'Откроется Telegram с готовым текстом и ссылкой',call:'Звонок агенту',copy:'Ссылка скопирована',share:'Меню «Поделиться» телефона',pdfdl:'PDF сформирован (демо)',opensrc:'Откроется исходное сообщение или объявление',seller:'Откроется чат с продавцом из источника',fav:'Добавлено в избранное',favs:'Избранное (демо)',reqhide:'Запрос скрыт',reqdup:'Отмечен как дубль',merge:'Карточки склеены, минимальная цена пересчитана',split:'Отмечено: разные объекты',invite:'Приглашение отправлено на e-mail',addsrc:'Мастер подключения: Telegram, WhatsApp, Google Диск, сайт',closelink:'Ссылка закрыта — клиент увидит «срок истёк»',newclient:'Форма нового клиента (демо)',addobj:'Форма ручного добавления объекта (демо)',addlink:'Вставьте ссылку на объявление — разберём одну страницу',askq:'Чат с агентом по этому объекту',newsel:'Создана новая подборка (демо)'};toast(M[a]);return}
+  if(a==='bell'){S.pop=!S.pop;render();return}
+  if(a==='ftoggle'){S.fOpen=!S.fOpen;render();return}
+  if(a==='freset'){Object.assign(S.f,{deal:'Все',d:new Set(),rooms:new Set(),type:new Set(),view:new Set(),maxP:'',sea:'',status:new Set(['ok','check']),src:new Set(),q:''});render();return}
+  if(a==='bulkadd'){const s=SELS.find(x=>x.id===S.activeSel);S.sel.forEach(id=>{if(!s.items.some(i=>i.id===id))s.items.push({id,m:5})});toast(`Добавлено ${S.sel.size} объекта в подборку`);S.sel.clear();go('sels');return}
+  if(a==='bulkclear'){S.sel.clear();render();return}
+  if(a==='cxback'){S.complex=null;render();return}
+  if(a==='asclient'){S.cl={idx:0,liked:[],dis:[],done:false,day:null,time:null,booked:false,more:false,lang:null};return}
+  if(a==='more'){S.cl.more=true;render();return}
+  if(a==='moresend'){const sel=SELS.find(s=>s.id===S.activeSel),cl=C.find(c=>c.id===sel.client);const ch=[...document.querySelectorAll('[data-mchip].on')].map(x=>x.textContent).join(', ');const txt=document.querySelector('.sheet textarea').value;cl.more=(ch+(txt?(ch?', ':'')+txt:''))||'без уточнений';FEED.unshift({ic:'{i:refresh}',t:`<b>${cl.n}</b> просит подобрать ещё: «${esc(cl.more)}»`,w:'сейчас',c:cl.id});S.cl.more=false;toast(CL_T[S.cl.lang||sel.lang].sent);render();return}
+  if(a==='book'){const sel=SELS.find(s=>s.id===S.activeSel),cl=C.find(c=>c.id===sel.client);const d=new Date(2026,11,5+S.cl.day);SH.push({id:SH.length+1,c:cl.id,obj:[...S.cl.liked],day:d.getDate(),h:+S.cl.time.slice(0,2),ag:cl.ag,st:'plan'});cl.st=3;cl.upd='сейчас';FEED.unshift({ic:'{i:cal}',t:`<b>${cl.n}</b> выбрал(а) показ: ${d.getDate()} дек, ${S.cl.time} · ${S.cl.liked.map(i=>byId(i).cx).join(', ')}`,w:'сейчас',c:cl.id});S.cl.booked=true;render();return}
+  if(a==='again'){S.cl={...S.cl,idx:0,liked:[],dis:[],done:false,day:null,time:null,booked:false};render();return}
+ }
+ if(S.pop&&!e.target.closest('.pop')){S.pop=false;render()}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.fin){S.f[el.dataset.fin]=el.value;render();return}
+ if(el.dataset.act==='sort'){S.sort=el.value;render();return}
+ if(el.dataset.act==='pickSel'){S.activeSel=+el.value;render();return}
+ if(el.dataset.cp!==undefined){SELS.find(x=>x.id===S.activeSel).items[+el.dataset.cp].cp=+el.value;render();return}
+ if(el.dataset.selfield==='client'){SELS.find(x=>x.id===S.activeSel).client=+el.value;render();return}
+ if(el.dataset.act==='clsel'){S.activeSel=+el.value;S.cl={idx:0,liked:[],dis:[],done:false,day:null,time:null,booked:false,more:false,lang:null};render();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='gsearch'){S.f.q=e.target.value;if(S.route!=='catalog'){go('catalog')}else{const pos=e.target.selectionStart;render();const i=$('#gsearch');i.focus();i.setSelectionRange(pos,pos)}}});
+document.addEventListener('submit',e=>{if(e.target.dataset.form==='ai'){e.preventDefault();const q=e.target.q.value.trim();if(q)askAI(q)}});
+function askAI(q){S.chat.push({me:q});const a=aiAnswer(q);S.chat.push(a);render();setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),50)}
+document.addEventListener('keydown',e=>{
+ if(S.route==='client'&&!S.cl.more){if(e.key==='ArrowRight')swipe('like');if(e.key==='ArrowLeft')swipe('nope')}
+ if(e.key==='Escape'&&(modal||S.cl.more)){S.cl.more=false;closeModal()}
+ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){const i=$('#gsearch');if(i){e.preventDefault();i.focus()}}
+});
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,150)});
+S.route=location.hash.slice(1)||'today';render();
+</script>
+</body>
+</html>
